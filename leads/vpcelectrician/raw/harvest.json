@@ -1,0 +1,44 @@
+{
+  "url": "https://www.vpcelectrician.com/",
+  "sources": [
+    "https://www.vpcelectrician.com/"
+  ],
+  "harvested_at": "2026-11-28T19:01:46.954Z",
+  "pages": [
+    {
+      "url": "https://www.vpcelectrician.com/",
+      "file": "00-home.txt",
+      "title": "Just a moment..."
+    }
+  ],
+  "phones": [],
+  "emails": [],
+  "socials": [],
+  "images": [
+    {
+      "id": "000",
+      "file": "000.img",
+      "url": "https://www.vpcelectrician.com/favicon.ico",
+      "alts": [
+        "Icon for www.vpcelectrician.com"
+      ],
+      "pages": [
+        "00-home.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 0,
+      "display_h": 0,
+      "bytes": 15555
+    }
+  ],
+  "blocked_hosts": [
+    {
+      "host": "challenges.cloudflare.com",
+      "types": [
+        "script"
+      ]
+    }
+  ]
+}
