@@ -19,6 +19,7 @@ Arguments: `<url>`; `--no-site "<Business Name>" [city]`; or `<slug> --from <ste
   4. Run `build_site.py leads/<slug> --canvas leads/<slug>/canvas/blobmap.json`.
   5. Publish with `root` = `leads/<slug>/canvas`, `file_path` = `…/project/canvas.json`, `files` = `{"project/Main.dc.html": "project/Main.dc.html"}`. Adjust the board height in `canvas.json` to the template's `$preview` height if it differs.
   6. On rebuilds, republish only the changed `.dc.html`.
+- **Approval gate:** after QA, publish the site, share the preview + canvas links and stop. Render the video only after the user approves (`lead.py set <slug> site_approved yes`).
 - **Video:** after `make_video.py`, send the MP4 with `SendUserFile` (display `render`), and give its preview link after publishing.
 - **Verify** the live preview with Playwright at 390px before sharing it. The preview host is on the allowlist.
 - **Commit and push** after each finished lead. The repo's stop hook also asks for this.

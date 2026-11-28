@@ -3,7 +3,7 @@
 This repo runs one workflow: turn a prospect's website into a pitch. **Follow `SOP.md` exactly.** It's the single source of truth: steps, commands, house rules and outreach style.
 
 ## When the user gives you a lead
-- A URL (e.g. `https://example.com`) → run SOP steps 1–9 for it.
+- A URL (e.g. `https://example.com`) → run SOP steps 1–9 for it. Stop after step 7b and wait for the user to approve the website before making the video.
 - A business with no website (name + city) → follow SOP "No-website leads".
 - "resume <slug>" / "redo <step> for <slug>" → `python3 -I tools/lead.py status <slug>` and continue from that step.
 

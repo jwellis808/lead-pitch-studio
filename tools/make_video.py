@@ -56,6 +56,8 @@ shots = P('shots'); os.makedirs(shots, exist_ok=True)
 qa = json.load(open(P('build', 'qa.json'))) if os.path.exists(P('build', 'qa.json')) else None
 if '--force' not in sys.argv and (qa is None or qa['blocking']):
     raise SystemExit('QA has not passed (run node tools/qa.js first). Use --force to override.')
+if '--force' not in sys.argv and not lead.get('site_approved'):
+    raise SystemExit('The user has not approved the website yet. Share the preview link, wait for their OK, then run: python3 -I tools/lead.py set <slug> site_approved yes')
 accent = tuple(int(content.get('brand', {}).get('accent', '#C4262E').lstrip('#')[i:i + 2], 16) for i in (0, 2, 4))
 MARK_PNG = P('build', 'mark.png')
 ON_DARK = tuple(int(accent[i] + (255 - accent[i]) * 0.45) for i in range(3))

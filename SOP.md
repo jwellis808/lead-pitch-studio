@@ -32,7 +32,7 @@ Check the machine first with `bash scripts/doctor.sh` (Python + Pillow, Node + P
 
 ## Commands at a glance
 Run everything from the repo root. Lead files live in `leads/<slug>/`.
-Steps: **intake → harvest → playbook → audit → brand → build → qa → video → deliver**.
+Steps: **intake → harvest → playbook → audit → brand → build → qa → review (user approves the site) → video → deliver**.
 After each step: `python3 -I tools/lead.py done <slug> <step>`. `python3 -I tools/lead.py status` lists every lead.
 Arguments: `<url>` for a new lead; `--no-site "<Name>" [city]` for a business without a website; `<slug> --from <step>` to resume.
 
@@ -93,13 +93,19 @@ Look up the industry in `template/index.json`.
 2. `python3 -I tools/sheet_qa.py leads/<slug>`, then read `build/qa-sheet.png`. In the phone columns, check for a cramped header, giant images, awkward wrapping, empty sections, and that the hero and CTA show on the first screen. Also watch for the same photo used twice.
 3. Template fixes stay generic for that industry and are re-QA'd.
 
-## 8. Video (scripted)
+## 7b. Review: the user approves the website (required before the video)
+1. Publish the site only: `python3 -I tools/publish.py leads/<slug> --path <short-name>`, then commit and push. No video exists yet, so none is published.
+2. Share the preview link (and the canvas on Claude Code) with a 2–3 line summary of the design. Ask the user to approve it or say what to change.
+3. Apply the changes, re-QA and republish until they approve. Then record it: `python3 -I tools/lead.py set <slug> site_approved yes`.
+4. **Never render the video before this.** `make_video.py` refuses to run until `site_approved` is set.
+
+## 8. Video (scripted, only after approval)
 1. Write `leads/<slug>/video.json`: `outro_title`, `outro_points` (the three audit points), optionally `intro_sub`. No-website leads also need `before_points` (and optionally `before_image`).
 2. `python3 -I tools/make_video.py leads/<slug>` renders `build/<slug>-before-after.mp4` in about 2–3 minutes. It refuses to run until QA has passed.
 3. Spot-check 4 frames in one sheet. Use the real video length when describing it in the outreach.
 
 ## 9. Deliver
-1. `python3 -I tools/publish.py leads/<slug> --path <short-name>` copies the site **and the video** into `previews/<path>/`. Commit and push (see the platform table). Netlify publishes `previews/` from `main` within about a minute:
+1. Re-run `python3 -I tools/publish.py leads/<slug> --path <short-name>`; it now adds the video to `previews/<path>/`. Commit and push (see the platform table). Netlify publishes `previews/` from `main` within about a minute:
    - site: `https://logiclab-preview.netlify.app/<path>/`
    - video: `https://logiclab-preview.netlify.app/<path>/before-after.mp4`
 2. Open the preview link in a browser at phone width to confirm it loads before sharing it.

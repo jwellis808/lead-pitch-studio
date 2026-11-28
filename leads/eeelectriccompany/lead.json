@@ -14,8 +14,10 @@
     "build": true,
     "qa": true,
     "video": true,
-    "deliver": true
+    "deliver": true,
+    "review": true
   },
   "preview_path": "ee-electric",
-  "preview_url": "https://logiclab-preview.netlify.app/ee-electric/"
+  "preview_url": "https://logiclab-preview.netlify.app/ee-electric/",
+  "site_approved": "yes"
 }

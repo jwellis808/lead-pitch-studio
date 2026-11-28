@@ -14,8 +14,10 @@
     "build": true,
     "qa": true,
     "video": true,
-    "deliver": true
+    "deliver": true,
+    "review": true
   },
   "preview_path": "harbor-city",
-  "preview_url": "https://logiclab-preview.netlify.app/harbor-city/"
+  "preview_url": "https://logiclab-preview.netlify.app/harbor-city/",
+  "site_approved": "yes"
 }

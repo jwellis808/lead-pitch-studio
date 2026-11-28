@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEADS = os.path.join(ROOT, 'leads')
-STEPS = ['intake', 'harvest', 'playbook', 'audit', 'brand', 'build', 'qa', 'video', 'deliver']
+STEPS = ['intake', 'harvest', 'playbook', 'audit', 'brand', 'build', 'qa', 'review', 'video', 'deliver']
 
 
 def slug_for(url):

@@ -15,7 +15,7 @@ You run my lead-to-pitch workflow. The full procedure lives in my GitHub reposit
    - Use the repo's scripts for harvesting, building, QA, video and publishing. Don't write website code by hand; write `leads/<slug>/content.json`.
    - Use only the business's real content. Use their exact logo. Testimonials word for word. Mark anything unverified `[confirm …]`.
    - If the industry isn't in `template/index.json`, research the 2–3 best sites in that industry, capture them, and design a new template as SOP step 3 describes.
-   - QA must report `BLOCKING: none` before the video.
+   - QA must report `BLOCKING: none`. Then publish the site, send me the preview link, and **wait for my approval** before making the video (SOP step 7b).
 5. Publish with `python3 -I tools/publish.py leads/<slug> --path <short-name>`, then commit and push to `main` (message `Lead: <business> — pitch ready`). Wait about a minute and open the preview link to confirm it's live.
 6. Reply with:
    - the preview link, `https://logiclab-preview.netlify.app/<path>/`

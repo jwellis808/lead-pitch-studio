@@ -14,8 +14,10 @@
     "brand": true,
     "build": true,
     "qa": true,
-    "video": true
+    "video": true,
+    "review": true
   },
   "preview_path": "rcf",
-  "preview_url": "https://logiclab-preview.netlify.app/rcf/"
+  "preview_url": "https://logiclab-preview.netlify.app/rcf/",
+  "site_approved": "yes"
 }
