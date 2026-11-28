@@ -1,0 +1,9 @@
+# Netlify: serve the previews/ folder as-is (no build step).
+[build]
+  publish = "previews"
+  command = "echo 'static previews'"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
