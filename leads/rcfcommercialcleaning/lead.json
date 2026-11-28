@@ -1,0 +1,10 @@
+{
+  "slug": "rcfcommercialcleaning",
+  "url": "https://rcfcommercialcleaning.com/",
+  "name": "RCF Commercial Cleaning",
+  "industry": "commercial-cleaning",
+  "created": "2026-11-28",
+  "canvas_url": "https://claude.ai/artifact/Wb24zhGQaV1BjqNJxVukWw",
+  "note": "Pilot lead, built by hand before the SOP existed (uses a refreshed logo mark, which is not the standard).",
+  "steps": {"intake": true, "harvest": true, "playbook": true, "audit": true, "brand": true, "build": true, "qa": true, "video": true}
+}

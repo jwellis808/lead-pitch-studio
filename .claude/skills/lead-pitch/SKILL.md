@@ -89,8 +89,10 @@ Optionally run `node tools/capture.js <url> leads/<slug>/shots/before` now and l
 3. Spot-check: extract 4 frames (`ffmpeg -ss <t> -frames:v 1`) into one sheet and read it once. Send the MP4 with SendUserFile.
 
 ## 9. Deliver (in chat)
+First publish the preview: `python3 -I tools/publish.py leads/<slug>`. It deploys `site/` to Cloudflare Pages as `https://<slug>-preview.pages.dev` (no search indexing) and saves `preview_url` in lead.json. If it fails for lack of the token, tell the user to add it (see CLAUDE.md, Hosting) and continue without the link.
+
 Give the user, in this order:
-1. Canvas link, and a reminder that it is private until shared.
+1. **Preview link** (use it in place of `[preview link]` in the drafts). Then the canvas link, with a reminder that it is private until shared.
 2. The video, already sent.
 3. Standalone site location: `leads/<slug>/site/` (hostable as-is).
 4. **Outreach drafts** in chat, ready to copy (also saved to `leads/<slug>/outreach.md`):
