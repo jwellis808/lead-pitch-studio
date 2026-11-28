@@ -1,0 +1,365 @@
+{
+  "url": "https://www.eeelectriccompany.com/",
+  "sources": [
+    "https://www.eeelectriccompany.com/"
+  ],
+  "harvested_at": "2026-11-28T19:15:57.401Z",
+  "pages": [
+    {
+      "url": "https://www.eeelectriccompany.com/",
+      "file": "00-home.txt",
+      "title": "E&E Electric"
+    },
+    {
+      "url": "https://www.eeelectriccompany.com/testimonials",
+      "file": "01-testimonials.txt",
+      "title": "Reviews 1 — E&E Electric"
+    },
+    {
+      "url": "https://www.eeelectriccompany.com/about",
+      "file": "02-about.txt",
+      "title": "About — E&E Electric"
+    }
+  ],
+  "phones": [
+    "2088096612"
+  ],
+  "emails": [
+    "eduardmaksimov@ee-electrical.com"
+  ],
+  "socials": [
+    "http://facebook.com/ee.electric.postfalls",
+    "http://instagram.com/ee.electric"
+  ],
+  "images": [
+    {
+      "id": "000",
+      "file": "000.png",
+      "url": "https://images.squarespace-cdn.com/content/v1/662e0450c118bf575842c430/c9cda0c1-4af0-4729-9bcf-bf516a35692c/E%26E+LOGO+DARK+WIDE%404x.png?format=1500w",
+      "alts": [
+        "E&amp;E Electric"
+      ],
+      "pages": [
+        "00-home.txt",
+        "01-testimonials.txt",
+        "02-about.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 1500,
+      "display_h": 375,
+      "bytes": 30922
+    },
+    {
+      "id": "001",
+      "file": "001.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/662e0450c118bf575842c430/0aa99b73-1f97-42b1-a46f-ada8716a0695/E%26E+April+2025-03.jpg?format=2500w",
+      "alts": [],
+      "pages": [
+        "00-home.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 1440,
+      "display_h": 960,
+      "bytes": 624716
+    },
+    {
+      "id": "002",
+      "file": "002.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/662e0450c118bf575842c430/10a95495-a4b7-4f13-a0d9-aa4ff5ddb547/DSC_0031.jpg?format=2500w",
+      "alts": [],
+      "pages": [
+        "00-home.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 226,
+      "display_h": 339,
+      "bytes": 264449
+    },
+    {
+      "id": "003",
+      "file": "003.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/662e0450c118bf575842c430/93af3bc7-4649-4a8c-9cbc-dde756203b3a/E%26E+April+2025-15.jpg?format=2500w",
+      "alts": [],
+      "pages": [
+        "00-home.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 1310,
+      "display_h": 1966,
+      "bytes": 625596
+    },
+    {
+      "id": "004",
+      "file": "004.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/662e0450c118bf575842c430/cbc9fc40-7bd4-44a0-949c-2613eb4e768e/E%26E+April+2025-19.jpg?format=2500w",
+      "alts": [],
+      "pages": [
+        "00-home.txt",
+        "02-about.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 1440,
+      "display_h": 960,
+      "bytes": 398284
+    },
+    {
+      "id": "005",
+      "file": "005.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/662e0450c118bf575842c430/2d49a5fc-409e-45c2-ac47-fdac684cb846/E%26E+April+2025-13.jpg?format=2500w",
+      "alts": [],
+      "pages": [
+        "00-home.txt",
+        "02-about.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 285,
+      "display_h": 427,
+      "bytes": 288526
+    },
+    {
+      "id": "006",
+      "file": "006.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/662e0450c118bf575842c430/0f14f550-f714-4bbd-a5d3-ee197a99a8bf/E%26E+April+2025-07.jpg?format=2500w",
+      "alts": [],
+      "pages": [
+        "00-home.txt",
+        "02-about.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 285,
+      "display_h": 427,
+      "bytes": 189000
+    },
+    {
+      "id": "007",
+      "file": "007.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/662e0450c118bf575842c430/2cf96978-fdc2-459a-9f24-487d81aaee18/E%26E+April+2025-09.jpg?format=2500w",
+      "alts": [],
+      "pages": [
+        "00-home.txt",
+        "02-about.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 285,
+      "display_h": 427,
+      "bytes": 426401
+    },
+    {
+      "id": "008",
+      "file": "008.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/662e0450c118bf575842c430/edb240e0-5e06-43d8-ae9b-3cf46a3cfe8d/E%26E+April+2025-11.jpg?format=2500w",
+      "alts": [],
+      "pages": [
+        "00-home.txt",
+        "02-about.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 285,
+      "display_h": 427,
+      "bytes": 332940
+    },
+    {
+      "id": "009",
+      "file": "009.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/662e0450c118bf575842c430/86537046-3834-4230-bf45-1a2ba5e67a0a/E%26E+April+2025-21.jpg?format=2500w",
+      "alts": [],
+      "pages": [
+        "00-home.txt",
+        "02-about.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 330,
+      "display_h": 219,
+      "bytes": 470806
+    },
+    {
+      "id": "010",
+      "file": "010.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/662e0450c118bf575842c430/199f1d5f-9f18-4019-9bef-763e03b9ae27/E%26E+April+2025-16.jpg?format=2500w",
+      "alts": [],
+      "pages": [
+        "00-home.txt",
+        "02-about.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 207,
+      "display_h": 310,
+      "bytes": 543666
+    },
+    {
+      "id": "011",
+      "file": "011.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/662e0450c118bf575842c430/56787106-604c-4a03-8427-7ef0c4a661ce/E%26E+April+2025-21.jpg?format=750w",
+      "alts": [
+        "E&E April 2025-21.jpg"
+      ],
+      "pages": [
+        "00-home.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 750,
+      "display_h": 500,
+      "bytes": 101292
+    },
+    {
+      "id": "012",
+      "file": "012.img",
+      "url": "https://assets.squarespace.com/universal/default-favicon.ico",
+      "alts": [
+        "icon"
+      ],
+      "pages": [
+        "00-home.txt",
+        "01-testimonials.txt",
+        "02-about.txt"
+      ],
+      "kinds": [
+        "meta"
+      ],
+      "display_w": 0,
+      "display_h": 0,
+      "bytes": 6518
+    },
+    {
+      "id": "013",
+      "file": null,
+      "url": "http://static1.squarespace.com/static/662e0450c118bf575842c430/t/662f284b7a08747f04bc75fb/1714366539520/E%26E+LOGO+DARK+WIDE%404x.png?format=1500w",
+      "error": "download failed"
+    },
+    {
+      "id": "014",
+      "file": "014.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/662e0450c118bf575842c430/8431da26-450b-4903-8d53-1d41f335131b/20250116_135927.jpg?format=2500w",
+      "alts": [],
+      "pages": [
+        "01-testimonials.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 1440,
+      "display_h": 1440,
+      "bytes": 742410
+    },
+    {
+      "id": "015",
+      "file": "015.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/662e0450c118bf575842c430/54818057-0591-4335-b5e3-df739149379f/E%26E+April+2025-20.jpg?format=2500w",
+      "alts": [],
+      "pages": [
+        "01-testimonials.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 1440,
+      "display_h": 960,
+      "bytes": 310112
+    },
+    {
+      "id": "016",
+      "file": "016.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/662e0450c118bf575842c430/bf65cb64-3d7a-4580-b9fd-2d54427be055/E%26E+April+2025-03.jpg?format=2500w",
+      "alts": [],
+      "pages": [
+        "02-about.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 1440,
+      "display_h": 960,
+      "bytes": 555264
+    },
+    {
+      "id": "017",
+      "file": "017.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/662e0450c118bf575842c430/80b89aaa-2725-4f3d-b36f-2cbdca0413f1/IMG_5157+2.jpg?format=2500w",
+      "alts": [],
+      "pages": [
+        "02-about.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 1440,
+      "display_h": 995,
+      "bytes": 611781
+    }
+  ],
+  "blocked_hosts": [
+    {
+      "host": "www.googletagmanager.com",
+      "types": [
+        "script"
+      ]
+    },
+    {
+      "host": "connect.facebook.net",
+      "types": [
+        "script"
+      ]
+    },
+    {
+      "host": "file.squarespace-cdn.com",
+      "types": [
+        "font"
+      ]
+    },
+    {
+      "host": "video.squarespace-cdn.com",
+      "types": [
+        "image",
+        "xhr"
+      ]
+    },
+    {
+      "host": "www.google.com",
+      "types": [
+        "script"
+      ]
+    },
+    {
+      "host": "clanker-events.squarespace.com",
+      "types": [
+        "ping"
+      ]
+    },
+    {
+      "host": "performance.squarespace.com",
+      "types": [
+        "ping"
+      ]
+    },
+    {
+      "host": "static1.squarespace.com",
+      "types": [
+        "image-download"
+      ]
+    }
+  ]
+}

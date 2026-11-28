@@ -1,0 +1,20 @@
+{
+  "slug": "eeelectriccompany",
+  "url": "https://www.eeelectriccompany.com/",
+  "name": "E&E Electric",
+  "industry": "electrician",
+  "created": "2026-11-28",
+  "canvas_url": "https://claude.ai/artifact/Ko1U6ZSWPmQCGudGoopNCu",
+  "steps": {
+    "intake": true,
+    "harvest": true,
+    "playbook": true,
+    "audit": true,
+    "brand": true,
+    "build": true,
+    "qa": true,
+    "video": true
+  },
+  "preview_path": "ee-electric",
+  "preview_url": "https://logiclab-preview.netlify.app/ee-electric/"
+}

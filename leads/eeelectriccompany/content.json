@@ -1,0 +1,341 @@
+{
+ "seo_title": "E&E Electric | Electricians in North Idaho & Spokane",
+ "business": {
+  "name": "E&E Electric",
+  "short": "E&E Electric",
+  "legal_name": "E&E Electric",
+  "phone": "(208) 809-6612",
+  "sms": false,
+  "email": "eduardmaksimov@ee-electrical.com",
+  "address": "Post Falls, ID\nMon – Fri: 8am – 6pm",
+  "areas": [
+   "North Idaho",
+   "Spokane"
+  ]
+ },
+ "brand": {
+  "accent": "#2D6A8F",
+  "logo_img": "logo.png",
+  "wordmark": "",
+  "descriptor": ""
+ },
+ "utility": {
+  "text": "A North Idaho family business · Licensed in ID & WA · Mon–Fri 8am–6pm",
+  "links": []
+ },
+ "hero": {
+  "headline": "Your pro electricians in North Idaho & Spokane.",
+  "sub": "From $300 home repairs to $3-million Lake CDA custom builds, E&E Electric delivers pro craftsmanship, speed and “done right the first time” peace of mind.",
+  "cta": "Request an appointment",
+  "bg": "hero.jpg",
+  "trust": [
+   "Lifetime Craftsmanship Guarantee",
+   "Licensed in Idaho & Washington",
+   "0% financing available",
+   "North Idaho family business"
+  ]
+ },
+ "quote": {
+  "nav_cta": "Get appointment",
+  "nav_cta_short": "Book",
+  "title": "Request an appointment",
+  "note": "About 60 seconds. We'll get your project info and prepare a proposal.",
+  "q1_label": "What do you need?",
+  "q1_options": [
+   "Repair / troubleshooting",
+   "Lighting",
+   "Generator",
+   "Appliance install",
+   "Remodel / custom build",
+   "Other"
+  ],
+  "q2_label": "Project size",
+  "q2_options": [
+   "Small repair",
+   "One room",
+   "Whole home",
+   "New build / commercial",
+   "Not sure"
+  ],
+  "q3_label": "How soon?",
+  "q3_options": [
+   "As soon as possible",
+   "This week",
+   "This month",
+   "Just planning"
+  ],
+  "zip_placeholder": "83854",
+  "q4_label": "Best time to reach you",
+  "q4_options": [
+   "Morning",
+   "Afternoon",
+   "Evening",
+   "Any time"
+  ],
+  "submit": "Request my appointment",
+  "success_title": "Thanks, we've got your project.",
+  "success_steps": [
+   "We review your project info.",
+   "We prepare a proposal for you.",
+   "We walk you through every step of the job."
+  ],
+  "footer_text": "Licensed in Idaho #071563 · Washington #EEELEE769D9"
+ },
+ "clients": null,
+ "pillars": {
+  "eyebrow": "Why E&E",
+  "title": "Experience the difference.",
+  "intro": "What every customer gets from our family business, on every job.",
+  "items": [
+   {
+    "letter": "01",
+    "title": "Lifetime guarantee",
+    "body": "All jobs come with our Lifetime Craftsmanship Guarantee."
+   },
+   {
+    "letter": "02",
+    "title": "Done right the first time",
+    "body": "Pro craftsmanship and speed, from small home repairs to custom builds."
+   },
+   {
+    "letter": "03",
+    "title": "0% financing",
+    "body": "Apply for 0% interest financing on projects up to $250,000."
+   }
+  ]
+ },
+ "services": {
+  "eyebrow": "Services",
+  "title": "Residential and commercial electrical work",
+  "intro": "No two jobs are the same, so every job gets individual attention and care.",
+  "cards": [
+   {
+    "title": "Electrical repairs",
+    "body": "Troubleshooting and repairs done right the first time.",
+    "img": "ladder.jpg",
+    "alt": "E&E electrician with a ladder at the work van"
+   },
+   {
+    "title": "Lighting installation",
+    "body": "Indoor and outdoor lighting installed cleanly and safely.",
+    "img": "kitchen.jpg",
+    "alt": "Kitchen with recessed and pendant lighting"
+   },
+   {
+    "title": "Generators",
+    "body": "Home generator installation for peace of mind.",
+    "img": "van-back.jpg",
+    "alt": "E&E team at the back of their work van"
+   },
+   {
+    "title": "Custom builds & remodels",
+    "body": "Full electrical for new homes and remodels, up to Lake CDA custom builds.",
+    "img": "finished-home.jpg",
+    "alt": "E&E team in a finished custom home"
+   }
+  ],
+  "extras": [
+   {
+    "title": "Wiring",
+    "body": "New wiring and rewiring.",
+    "icon": "bolt"
+   },
+   {
+    "title": "Appliance installation",
+    "body": "Electrical appliance hookups.",
+    "icon": "tools"
+   },
+   {
+    "title": "Emergency repairs",
+    "body": "Help when something goes wrong.",
+    "icon": "clock"
+   },
+   {
+    "title": "Commercial",
+    "body": "Small shops to large buildings.",
+    "icon": "building"
+   }
+  ]
+ },
+ "process": {
+  "eyebrow": "How it works",
+  "title": "Simple from first call to finished job",
+  "steps": [
+   {
+    "title": "Request an appointment",
+    "body": "Tell us about your project online or call (208) 809-6612."
+   },
+   {
+    "title": "We get your project info",
+    "body": "We learn what you need and look at the job."
+   },
+   {
+    "title": "You get a proposal",
+    "body": "We prepare a clear proposal for your project."
+   },
+   {
+    "title": "Done right, guaranteed",
+    "body": "We walk you through every step, backed by our Lifetime Craftsmanship Guarantee."
+   }
+  ],
+  "cta": "Request an appointment"
+ },
+ "industries": {
+  "eyebrow": "Who we serve",
+  "nav": "Residential & commercial",
+  "title": "Homes and businesses across North Idaho",
+  "items": [
+   {
+    "name": "Residential",
+    "short": "home",
+    "blurb": "From $300 home repairs to full custom builds.",
+    "items": [
+     "Electrical repairs and wiring",
+     "Lighting installation",
+     "Appliance installation",
+     "Home generators"
+    ],
+    "img": "kitchen.jpg",
+    "alt": "Kitchen lighting by E&E Electric"
+   },
+   {
+    "name": "Commercial",
+    "short": "commercial",
+    "blurb": "Projects from small spaces to large commercial buildings.",
+    "items": [
+     "Electrical installation",
+     "Repairs and emergency service",
+     "Generator installation",
+     "Lighting"
+    ],
+    "img": "van-three.jpg",
+    "alt": "E&E Electric team at their vans"
+   }
+  ]
+ },
+ "story": {
+  "eyebrow": "Our story",
+  "title": "A North Idaho family business.",
+  "paragraphs": [
+   "E&E Electric is a family-run electrical contractor based in Post Falls, led by owner and lead electrician Eduard Maksimov.",
+   "We approach every job with individual attention and care, use quality parts and materials, and take pride in workmanship and finishing projects on time."
+  ],
+  "img": "interior-tech.jpg",
+  "img_alt": "E&E Electric team member on a home project",
+  "facts": [
+   {
+    "value": "Lifetime",
+    "label": "Craftsmanship guarantee"
+   },
+   {
+    "value": "ID & WA",
+    "label": "Licensed electricians"
+   },
+   {
+    "value": "0%",
+    "label": "Financing up to $250K"
+   },
+   {
+    "value": "Mon–Fri",
+    "label": "8am – 6pm"
+   }
+  ]
+ },
+ "team": {
+  "eyebrow": "Meet the team",
+  "title": "The Maksimov family",
+  "intro": "When you call E&E, you work with the family that runs it.",
+  "members": [
+   {
+    "name": "Eduard Maksimov",
+    "role": "Owner / Lead Electrician",
+    "img": "team-eduard.jpg"
+   },
+   {
+    "name": "Emmanuil Maksimov",
+    "role": "Electrical Technician",
+    "img": "team-emmanuil.jpg"
+   },
+   {
+    "name": "Christian Maksimov",
+    "role": "Electrical Technician",
+    "img": "team-christian.jpg"
+   },
+   {
+    "name": "Janet Maksimov",
+    "role": "Customer Service Rep",
+    "img": "team-janet.jpg"
+   }
+  ]
+ },
+ "credentials": null,
+ "reviews": {
+  "eyebrow": "Verified Google reviews",
+  "title": "What customers say",
+  "intro": "Word for word from E&E customers.",
+  "stars": true,
+  "featured": {
+   "quote": "I've had Eduard and his team out for multiple projects at my 7-acre North Idaho property as well as my Spokane home. I've always been blown away by the quality and speed which they take care of my property electrical needs! … Wouldn't use anybody else.",
+   "name": "Eric K.",
+   "org": ""
+  },
+  "items": [
+   {
+    "quote": "Eduard with E&E electric and his crew completed a challenging project on time and with professionalism. The quality of their work is exemplary and their attention to detail is noteworthy.",
+    "name": "Lyuda G.",
+    "org": ""
+   },
+   {
+    "quote": "These guys know the business. I reached out to Eduard and his team with a issue in my house, and they came out to take a look. Price was reasonable, and was done ahead of schedule.",
+    "name": "Peter J.",
+    "org": ""
+   },
+   {
+    "quote": "It was great, it was a good experience… I wouldn't hesitate to recommend them.",
+    "name": "Virginia",
+    "org": "Video review"
+   }
+  ]
+ },
+ "guarantee": {
+  "eyebrow": "Lifetime Craftsmanship Guarantee",
+  "title": "Every job comes with our lifetime guarantee.",
+  "body": "Pro craftsmanship, speed and “done right the first time” peace of mind, on $300 repairs and custom builds alike.",
+  "bg": "van-two.jpg"
+ },
+ "faq": {
+  "title": "Questions, answered",
+  "items": [
+   {
+    "q": "Are you licensed?",
+    "a": "Yes. E&E Electric holds Idaho license #071563 and Washington license #EEELEE769D9."
+   },
+   {
+    "q": "What areas do you serve?",
+    "a": "North Idaho and Spokane. We're based in Post Falls, ID."
+   },
+   {
+    "q": "Do you offer financing?",
+    "a": "Yes. Apply for 0% interest financing on projects up to $250,000."
+   },
+   {
+    "q": "Is your work guaranteed?",
+    "a": "All jobs come with our Lifetime Craftsmanship Guarantee."
+   },
+   {
+    "q": "What are your hours?",
+    "a": "Monday – Friday, 8am – 6pm. [confirm emergency / after-hours availability]"
+   }
+  ]
+ },
+ "final_cta": {
+  "title": "Weeks fill up quickly.",
+  "body": "Don't risk your project being left in the dark. Request an appointment and we'll prepare a proposal.",
+  "img": "janet-van.jpg",
+  "img_alt": "Janet Maksimov at the E&E Electric van"
+ },
+ "footer": {
+  "tagline": "A North Idaho family business. Licensed in Idaho #071563 and Washington #EEELEE769D9.",
+  "client_links": []
+ }
+}

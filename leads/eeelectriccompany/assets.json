@@ -1,0 +1,16 @@
+[
+ {"id": "000", "as": "logo.png", "kind": "brand-logo"},
+ {"id": "016", "as": "hero.jpg", "kind": "photo"},
+ {"id": "004", "as": "van-two.jpg", "kind": "photo"},
+ {"id": "015", "as": "van-three.jpg", "kind": "photo"},
+ {"id": "009", "as": "van-back.jpg", "kind": "photo"},
+ {"id": "003", "as": "ladder.jpg", "kind": "photo"},
+ {"id": "014", "as": "kitchen.jpg", "kind": "photo"},
+ {"id": "017", "as": "finished-home.jpg", "kind": "photo"},
+ {"id": "002", "as": "interior-tech.jpg", "kind": "photo"},
+ {"id": "010", "as": "janet-van.jpg", "kind": "photo"},
+ {"id": "005", "as": "team-eduard.jpg", "kind": "headshot"},
+ {"id": "006", "as": "team-emmanuil.jpg", "kind": "headshot"},
+ {"id": "007", "as": "team-christian.jpg", "kind": "headshot"},
+ {"id": "008", "as": "team-janet.jpg", "kind": "headshot"}
+]
