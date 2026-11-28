@@ -1,5 +1,18 @@
 {
   "_note": "One template per industry. A new industry gets researched once and its own design (SKILL step 3); later leads in that industry reuse it. Several industries may share a template.",
-  "commercial-cleaning": { "template": "service.dc.html", "example": "examples/content.example.json", "playbook": "playbooks/commercial-cleaning.md" },
-  "electrician": { "template": "service.dc.html", "example": "examples/content.example.json", "playbook": "playbooks/electrician.md" }
+  "commercial-cleaning": {
+    "template": "service.dc.html",
+    "example": "examples/content.example.json",
+    "playbook": "playbooks/commercial-cleaning.md"
+  },
+  "electrician": {
+    "template": "service.dc.html",
+    "example": "examples/content.example.json",
+    "playbook": "playbooks/electrician.md"
+  },
+  "coffee-roaster": {
+    "template": "coffee-roaster.dc.html",
+    "example": "examples/coffee-roaster.content.json",
+    "playbook": "playbooks/coffee-roaster.md"
+  }
 }

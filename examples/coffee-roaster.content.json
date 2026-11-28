@@ -1,0 +1,197 @@
+{
+ "seo_title": "Harbor City Coffee & Records | Small-Batch Coffee from Medford, Oregon",
+ "business": {
+  "name": "Northwind Coffee Co.",
+  "short": "Northwind",
+  "legal_name": "Northwind Coffee Co.",
+  "email": "hello@example.com",
+  "phone": ""
+ },
+ "brand": {
+  "accent": "#FA5050",
+  "logo_img": "logo.png",
+  "logo_img_dark": "logo.png",
+  "wordmark": "",
+  "descriptor": ""
+ },
+ "announcement": [
+  "Free shipping on orders $50 or more",
+  "Wholesale for cafés & restaurants"
+ ],
+ "hero": {
+  "eyebrow": "Northwind Coffee Co. · Springfield",
+  "headline": "Coffee worth putting on repeat.",
+  "sub": "Organic blends and single origins, micro-roasted and shipped whole bean or ground. Free shipping on orders over $50.",
+  "cta": "Shop coffee",
+  "cta_secondary": "Wholesale",
+  "img": "record-store.jpg",
+  "img_alt": "Harbor City coffee bag in the record shop",
+  "img_pos": "62% center",
+  "sticker": "Free shipping on orders $50+",
+  "perks": [
+   "Organic & Fair Trade options",
+   "Whole bean or ground",
+   "Kilo bags on select blends"
+  ]
+ },
+ "shop": {
+  "eyebrow": "The lineup",
+  "title": "Our coffees",
+  "intro": "Six coffees, each with its own record-sleeve bag.",
+  "products": [
+   {
+    "name": "Easy Street",
+    "group": "Blends",
+    "roast": "Light roast",
+    "origin": "Kenya + Sumatra",
+    "notes": "Pear, dried apple, raisin, honey. Smooth body.",
+    "price": "$22.99",
+    "img": "bag-easy-street.jpg",
+    "bg": "#F6DCD3"
+   },
+   {
+    "name": "Black Lodge",
+    "group": "Blends",
+    "roast": "Medium–dark roast",
+    "origin": "Kenya + Sumatra",
+    "notes": "Dark chocolate, balanced. Full bodied.",
+    "price": "$22.99",
+    "img": "bag-black-lodge.jpg",
+    "bg": "#D9DEE5"
+   },
+   {
+    "name": "Jackpot",
+    "group": "Blends",
+    "roast": "Medium roast",
+    "origin": "Colombia · Ethiopia · Brazil",
+    "notes": "Stone fruit, caramel, chocolate. Built for espresso and brewed coffee.",
+    "price": "From $21.99",
+    "img": "bag-jackpot.jpg",
+    "bg": "#EFE2CC",
+    "badge": "Espresso blend"
+   },
+   {
+    "name": "Moonless Night",
+    "group": "Blends",
+    "roast": "Dark roast",
+    "origin": "African blend",
+    "notes": "Blueberry, ripe strawberry, chocolate syrup, sweet finish.",
+    "price": "From $21.99",
+    "img": "bag-moonless-night.jpg",
+    "bg": "#E2DDEC",
+    "badge": "Organic"
+   },
+   {
+    "name": "Space Station",
+    "group": "Single origin",
+    "roast": "Single origin",
+    "origin": "Colombia · El Bombo co-op",
+    "notes": "Bright: sweet lemonade, cherry cobbler, rhubarb.",
+    "price": "$21.99",
+    "img": "bag-space-station.jpg",
+    "bg": "#F3D9D6",
+    "badge": "Organic · Fair Trade"
+   },
+   {
+    "name": "Mexican Morning",
+    "group": "Single origin",
+    "roast": "Single origin",
+    "origin": "Puebla, Mexico",
+    "notes": "Chocolate, toffee, almond, caramel apple. Heavy bodied.",
+    "price": "$21.99",
+    "img": "bag-mexican-morning.jpg",
+    "bg": "#F5D7E1",
+    "badge": "Organic · Fair Trade"
+   }
+  ]
+ },
+ "feature": {
+  "eyebrow": "Dark roast · African blend",
+  "title": "Moonless Night",
+  "quote": "Our customers have reviewed it as “off the charts” as an espresso.",
+  "body": "We roast this blend to create a rich chocolatey sweetness that is perfect for those looking for a strong, full-bodied coffee. It tastes delicious with cream and sugar or just black.",
+  "notes": "Blueberry · Ripe strawberry · Chocolate syrup · Sweet finish",
+  "cta": "Shop Moonless Night",
+  "img": "bag-moonless-night.jpg",
+  "bg": "#E2DDEC"
+ },
+ "story": {
+  "eyebrow": "Coffee & Records",
+  "title": "Coffee & records. Medford, Oregon.",
+  "paragraphs": [
+   "Harbor City brings coffee and records together under one roof, with every bag designed like an album sleeve. [confirm: the shop's story, address and hours]"
+  ],
+  "img": "record-store.jpg",
+  "img_alt": "Inside the Harbor City record shop"
+ },
+ "wholesale": {
+  "eyebrow": "Wholesale",
+  "title": "Pour Harbor City at your café.",
+  "body": "Jackpot is our mainstay blend, built to be enjoyed as espresso and brewed coffee, and already used in coffee shops as our espresso.",
+  "points": [
+   "Jackpot espresso blend from Colombia, Ethiopia and Brazil",
+   "1 kilo bags on Jackpot and Moonless Night",
+   "Organic and Fair Trade options"
+  ],
+  "cta": "Apply for wholesale",
+  "href": "mailto:shop@harborroasting.com?subject=Wholesale%20application",
+  "img": "banner-bags.jpg",
+  "img_alt": "Harbor City coffee bags"
+ },
+ "merch": {
+  "title": "Merch",
+  "note": "Wear the record shop",
+  "items": [
+   {
+    "name": "Roasting Machine Hoodie",
+    "price": "$54.95",
+    "img": "merch-hoodie.jpg"
+   },
+   {
+    "name": "Record Tee",
+    "price": "$29.95",
+    "img": "merch-tee.jpg"
+   }
+  ]
+ },
+ "faq": {
+  "title": "Good to know",
+  "items": [
+   {
+    "q": "Do you offer free shipping?",
+    "a": "Yes, on orders of $50 or more."
+   },
+   {
+    "q": "Whole bean or ground?",
+    "a": "Every 12 oz bag comes in whole bean or ground."
+   },
+   {
+    "q": "Do you have bigger bags?",
+    "a": "Jackpot and Moonless Night come in 1 kilo bags, and decaf Moonless Night comes in a 5 lb bag."
+   },
+   {
+    "q": "Which coffees are organic?",
+    "a": "Jackpot, Moonless Night, Space Station and Mexican Morning are organic. Space Station and Mexican Morning are also Fair Trade."
+   },
+   {
+    "q": "Do you have decaf?",
+    "a": "Yes, decaf Jackpot and decaf Moonless Night."
+   },
+   {
+    "q": "Do you sell wholesale?",
+    "a": "Yes. Email shop@harborroasting.com to apply for a wholesale account."
+   }
+  ]
+ },
+ "footer": {
+  "tagline": "Harbor City Coffee & Records · Medford, Oregon",
+  "socials": [
+   {
+    "name": "Instagram",
+    "href": "https://www.instagram.com/harborroasting"
+   }
+  ],
+  "small": "Free shipping on orders $50+"
+ },
+ "_note": "Schema reference for template/coffee-roaster.dc.html. FICTIONAL demo values. Image values are filenames in <lead>/site/assets/. Omit a section (null) to hide it."
+}

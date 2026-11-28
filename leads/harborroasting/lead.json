@@ -1,11 +1,20 @@
 {
   "slug": "harborroasting",
   "url": "https://harborroasting.com/",
-  "name": "",
-  "industry": "",
+  "name": "Harbor City Coffee & Records",
+  "industry": "coffee-roaster",
   "created": "2026-11-28",
-  "canvas_url": "",
+  "canvas_url": "https://claude.ai/artifact/4FsRuiTRphDZvnjkppUuKV",
   "steps": {
-    "intake": true
-  }
+    "intake": true,
+    "harvest": true,
+    "playbook": true,
+    "audit": true,
+    "brand": true,
+    "build": true,
+    "qa": true,
+    "video": true
+  },
+  "preview_path": "harbor-city",
+  "preview_url": "https://logiclab-preview.netlify.app/harbor-city/"
 }

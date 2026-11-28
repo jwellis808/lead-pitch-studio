@@ -1,0 +1,73 @@
+[
+ {
+  "id": "000",
+  "as": "logo.png",
+  "kind": "brand-logo"
+ },
+ {
+  "id": "010",
+  "as": "record-store.jpg",
+  "kind": "photo",
+  "max": 1800
+ },
+ {
+  "id": "001",
+  "as": "banner-bags.jpg",
+  "kind": "photo",
+  "max": 1800
+ },
+ {
+  "id": "002",
+  "as": "bag-easy-street.jpg",
+  "kind": "photo",
+  "max": 900,
+  "whiten": true
+ },
+ {
+  "id": "003",
+  "as": "bag-black-lodge.jpg",
+  "kind": "photo",
+  "max": 900,
+  "whiten": true
+ },
+ {
+  "id": "004",
+  "as": "bag-space-station.jpg",
+  "kind": "photo",
+  "max": 900,
+  "whiten": true
+ },
+ {
+  "id": "005",
+  "as": "bag-jackpot.jpg",
+  "kind": "photo",
+  "max": 900,
+  "whiten": true
+ },
+ {
+  "id": "006",
+  "as": "bag-moonless-night.jpg",
+  "kind": "photo",
+  "max": 900,
+  "whiten": true
+ },
+ {
+  "id": "007",
+  "as": "bag-mexican-morning.jpg",
+  "kind": "photo",
+  "max": 900,
+  "whiten": true
+ },
+ {
+  "id": "m001",
+  "as": "merch-hoodie.jpg",
+  "kind": "photo",
+  "max": 900
+ },
+ {
+  "id": "m002",
+  "as": "merch-tee.jpg",
+  "kind": "photo",
+  "max": 900
+ }
+]

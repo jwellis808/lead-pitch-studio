@@ -6,6 +6,7 @@ Reads <lead_dir>/assets.json, a list of:
   {"id": "004", "as": "hero.jpg", "kind": "photo"}               photos: JPEG q80, max 1800px (hero/bg) or 1100px
   {"id": "021", "as": "team-jane.jpg", "kind": "headshot"}       headshots: JPEG q80, max 640px wide
   optional: "max": <px>, "trim": false, "crop": [l, t, r, b] (fractions 0-1)
+            "whiten": true  (product shots: push a light studio background to pure white so it blends on tinted tiles)
 Writes <lead_dir>/site/assets/<as>.
 """
 import json, os, sys
@@ -54,6 +55,11 @@ for a in json.load(open(os.path.join(lead, 'assets.json'))):
     else:
         m = a.get('max', 640 if kind == 'headshot' else 1800 if a['as'].startswith(('hero', 'bg')) else 1100)
         im = im.convert('RGB')
+        if a.get('whiten'):
+            from PIL import ImageOps
+            im = ImageOps.autocontrast(im, cutoff=(0, 1))
+            lut = [min(255, int(v * 255 / 232)) if v > 200 else v for v in range(256)]
+            im = im.point(lut * 3)
         im.thumbnail((m, m * 3))
         im.save(os.path.splitext(dst)[0] + '.jpg', quality=80, optimize=True, progressive=True)
     print('ok', a['as'], im.size)

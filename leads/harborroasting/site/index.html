@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor City Coffee & Records | Small-Batch Coffee from Medford, Oregon</title>
+<meta name="description" content="Organic blends and single origins, micro-roasted and shipped whole bean or ground. Free shipping on orders over $50.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600&amp;family=DM+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F1E9}
+a{color:#B73B3B}a:hover{color:#8A2C2C}
+.shop *{box-sizing:border-box}
+.shop button{font:inherit;cursor:pointer}
+.display{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.95}
+.mono{font-family:'DM Mono',ui-monospace,monospace;font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+.cards{display:grid;grid-template-columns:repeat(var(--d),minmax(0,1fr))}
+.bagimg{mix-blend-mode:multiply}
+.nav-links{display:flex}
+.cta-short{display:none}
+@media (max-width:1100px){.cards{grid-template-columns:repeat(var(--t),minmax(0,1fr))}}
+@media (max-width:960px){.nav-links{display:none}.hide-sm{display:none}}
+@media (max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}.cards.keep2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.cta-long{display:none}.cta-short{display:inline}}
+/* Shared motion layer — injected into every template at the MOTION placeholder.
+   Pure CSS: no JavaScript, survives re-renders, off for reduced-motion users,
+   and content simply shows where scroll-driven animation isn't supported. */
+.lift{transition:transform .25s ease,box-shadow .25s ease}
+.lift:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(17,18,20,.12)}
+.btn{transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.zoom{overflow:hidden}.zoom img{transition:transform .6s ease}.zoom:hover img{transform:scale(1.045)}
+@keyframes mv-up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes mv-fade{from{opacity:0}to{opacity:1}}
+@keyframes mv-hdr{to{box-shadow:0 6px 24px rgba(17,18,20,.10)}}
+@media (prefers-reduced-motion:no-preference){
+  .in1,.in2,.in3,.in4{animation:mv-up .8s cubic-bezier(.2,.7,.2,1) both}
+  .in2{animation-delay:.12s}.in3{animation-delay:.24s}.in4{animation-delay:.36s}
+  .infade{animation:mv-fade 1s ease both .2s}
+  @supports (animation-timeline: view()){
+    .rv{animation:mv-up linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
+    .hdr{animation:mv-hdr linear both;animation-timeline:scroll();animation-range:0 160px}
+  }
+}
+/* Capture/QA mode: everything visible and static for full-page screenshots. */
+html.still .rv,html.still .in1,html.still .in2,html.still .in3,html.still .in4,html.still .infade{animation:none!important;opacity:1!important;transform:none!important}
+
+</style>
+<script src="dc-runtime.js"></script>
+</head>
+<body>
+<template id="dc-template">
+
+<div class="shop" style="font-family: 'Inter', system-ui, sans-serif; color: #141414; background: #F6F1E9; font-size: 16px; line-height: 1.55">
+
+<!-- Announcement -->
+<div style="background: #141414; color: #F6F1E9; font-size: 13px">
+<div style="max-width: 1320px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 4px 28px; justify-content: center; text-align: center">
+<sc-for list="{{C.announcement}}" as="an" hint-placeholder-count="2"><span class="mono" style="font-size: 12px">{{an}}</span></sc-for>
+</div>
+</div>
+
+<!-- Header -->
+<header class="hdr" style="position: sticky; top: 0; z-index: 20; background: rgba(246,241,233,0.96); border-bottom: 1px solid #E2D9CB">
+<div style="max-width: 1320px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px">
+<a href="#top" aria-label="{{C.business.name}} home" style="display: flex; align-items: center; min-height: 44px; min-width: 0">
+<img src="assets/logo.png" alt="Harbor City Coffee & Records logo" style="height: 46px; width: auto; max-width: 52vw; object-fit: contain; flex: 0 1 auto">
+</a>
+<nav class="nav-links" aria-label="Main" style="gap: 32px">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="4"><a class="mono" href="{{n.href}}" style="color: #141414; text-decoration: none; font-size: 13px">{{n.text}}</a></sc-for>
+</nav>
+<span style="display: flex; align-items: center; gap: 10px; flex: 0 0 auto">
+<a class="btn" href="#shop" style="background: #D04242; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 999px; white-space: nowrap"><span class="cta-long">{{C.hero.cta}}</span><span class="cta-short">Shop</span></a>
+<button type="button" aria-label="Cart, {{cartCount}} items" style="position: relative; width: 46px; height: 46px; border-radius: 999px; border: 1px solid #141414; background: transparent; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg>
+<sc-if value="{{hasCart}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #D04242; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{cartCount}}</span></sc-if>
+</button>
+</span>
+</div>
+</header>
+
+<!-- Hero -->
+<section id="top" style="padding: clamp(28px, 4vw, 56px) 24px clamp(48px, 6vw, 88px)">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 56px); align-items: center">
+<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<span class="mono in1" style="font-size: 13px; color: #B73B3B">{{C.hero.eyebrow}}</span>
+<h1 class="display in1" style="margin: 0; font-size: clamp(56px, 8.4vw, 132px)">{{C.hero.headline}}</h1>
+<p class="in2" style="margin: 0; font-size: 19px; color: #3D3A35; max-width: 520px">{{C.hero.sub}}</p>
+<div class="in3" style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn" href="#shop" style="display: inline-flex; align-items: center; gap: 10px; background: #D04242; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 17px 28px; border-radius: 999px">{{C.hero.cta}} <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<sc-if value="{{has.wholesale}}" hint-placeholder-val="{{ true }}"><a class="btn" href="#wholesale" style="display: inline-flex; align-items: center; color: #141414; text-decoration: none; font-weight: 600; padding: 17px 28px; border-radius: 999px; border: 1.5px solid #141414">{{C.hero.cta_secondary}}</a></sc-if>
+</div>
+<ul class="in4" style="list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px">
+<sc-for list="{{C.hero.perks}}" as="pk" hint-placeholder-count="3"><li style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #3D3A35"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D04242" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>{{pk}}</li></sc-for>
+</ul>
+</div>
+<div class="infade" style="flex: 1 1 420px; min-width: 0; position: relative">
+<div class="zoom" style="border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 5; background: #141414"><img src="{{C.hero.img}}" alt="{{C.hero.img_alt}}" style="width: 100%; height: 100%; object-fit: cover; object-position: {{heroPos}}; display: block"></div>
+<sc-if value="{{has.sticker}}" hint-placeholder-val="{{ true }}">
+<span class="mono" style="position: absolute; left: -14px; bottom: 28px; transform: rotate(-6deg); background: #D04242; color: #FFFFFF; padding: 12px 18px; border-radius: 10px; font-size: 13px; max-width: 230px; line-height: 1.35; box-shadow: 0 10px 26px rgba(20,20,20,.18)">{{C.hero.sticker}}</span>
+</sc-if>
+</div>
+</div>
+</section>
+
+<!-- Shop -->
+<section id="shop" style="padding: clamp(56px, 7vw, 96px) 24px; background: #FFFFFF; border-top: 1px solid #E2D9CB; border-bottom: 1px solid #E2D9CB">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
+<span class="mono" style="font-size: 13px; color: #B73B3B">{{C.shop.eyebrow}}</span>
+<h2 class="display rv" style="margin: 0; font-size: clamp(44px, 5.6vw, 84px)">{{C.shop.title}}</h2>
+<p style="margin: 0; color: #3D3A35">{{C.shop.intro}}</p>
+</div>
+<div role="group" aria-label="Filter coffees" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4"><button type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="{{f.style}}">{{f.label}}</button></sc-for>
+</div>
+</div>
+<div class="cards" style="--d: 3; --t: 2; gap: 28px 24px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="6">
+<article class="rv" style="display: flex; flex-direction: column; gap: 14px">
+<div class="zoom lift" style="position: relative; border-radius: 18px; aspect-ratio: 1 / 1; background: {{p.bg}}; display: flex; align-items: center; justify-content: center; padding: 8%">
+<img class="bagimg" src="{{p.img}}" alt="{{p.name}} coffee bag" style="height: 100%; width: auto; max-width: 100%; object-fit: contain">
+<sc-if value="{{p.hasBadge}}" hint-placeholder-val="{{ false }}"><span class="mono" style="position: absolute; top: 14px; left: 14px; background: #141414; color: #F6F1E9; font-size: 11px; padding: 6px 10px; border-radius: 999px">{{p.badge}}</span></sc-if>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<h3 class="display" style="margin: 0; font-size: 30px">{{p.name}}</h3>
+<span style="font-weight: 600; white-space: nowrap">{{p.price}}</span>
+</div>
+<span class="mono" style="font-size: 12px; color: #6B655C; margin-top: -6px">{{p.roast}} · {{p.origin}}</span>
+<p style="margin: 0; color: #3D3A35; font-size: 15px">{{p.notes}}</p>
+<button type="button" onClick="{{p.add}}" style="{{p.btnStyle}}">{{p.btnText}}</button>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- Feature band -->
+<sc-if value="{{has.feature}}" hint-placeholder-val="{{ true }}">
+<section style="background: {{featureBg}}; padding: clamp(56px, 7vw, 104px) 24px; overflow: hidden">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 72px); align-items: center">
+<div class="rv" style="flex: 1 1 360px; min-width: 0; display: flex; justify-content: center"><img class="bagimg" src="{{C.feature.img}}" alt="{{C.feature.title}} coffee bag" style="width: min(100%, 420px); height: auto; transform: rotate(-4deg)"></div>
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<span class="mono" style="font-size: 13px; color: #8A2C2C">{{C.feature.eyebrow}}</span>
+<h2 class="display rv" style="margin: 0; font-size: clamp(52px, 7vw, 108px)">{{C.feature.title}}</h2>
+<sc-if value="{{has.featureQuote}}" hint-placeholder-val="{{ true }}"><p class="rv" style="margin: 0; font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; line-height: 1.25">{{C.feature.quote}}</p></sc-if>
+<p style="margin: 0; color: #2A2723; font-size: 17px; max-width: 540px">{{C.feature.body}}</p>
+<span class="mono" style="font-size: 13px">{{C.feature.notes}}</span>
+<a class="btn" href="#shop" style="align-self: flex-start; background: #141414; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 16px 26px; border-radius: 999px">{{C.feature.cta}}</a>
+</div>
+</div>
+</section>
+</sc-if>
+
+<!-- Story -->
+<sc-if value="{{has.story}}" hint-placeholder-val="{{ true }}">
+<section id="story" style="position: relative; background: #141414; color: #F6F1E9">
+<div style="position: relative; min-height: clamp(420px, 52vw, 640px); display: flex; align-items: flex-end">
+<img src="{{C.story.img}}" alt="{{C.story.img_alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .6">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20,20,20,.94) 0%, rgba(20,20,20,.7) 45%, rgba(20,20,20,.15) 100%)"></div>
+<div style="position: relative; max-width: 1320px; width: 100%; margin: 0 auto; padding: clamp(40px, 6vw, 88px) 24px; display: flex; flex-direction: column; gap: 18px">
+<span class="mono" style="font-size: 13px; color: #FA5E5E">{{C.story.eyebrow}}</span>
+<h2 class="display rv" style="margin: 0; font-size: clamp(56px, 9vw, 150px); max-width: 1000px">{{C.story.title}}</h2>
+<sc-for list="{{C.story.paragraphs}}" as="sp" hint-placeholder-count="1"><p class="rv" style="margin: 0; font-size: 18px; max-width: 620px; color: #E9E2D6">{{sp}}</p></sc-for>
+</div>
+</div>
+</section>
+</sc-if>
+
+<!-- Wholesale -->
+<sc-if value="{{has.wholesale}}" hint-placeholder-val="{{ true }}">
+<section id="wholesale" style="padding: clamp(56px, 7vw, 104px) 24px">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 56px); align-items: center">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<span class="mono" style="font-size: 13px; color: #B73B3B">{{C.wholesale.eyebrow}}</span>
+<h2 class="display rv" style="margin: 0; font-size: clamp(44px, 5.6vw, 84px)">{{C.wholesale.title}}</h2>
+<p style="margin: 0; color: #3D3A35; font-size: 17px">{{C.wholesale.body}}</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{C.wholesale.points}}" as="wp" hint-placeholder-count="3"><li class="rv" style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D04242" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 2px"><path d="M5 12l5 5L20 7"></path></svg><span>{{wp}}</span></li></sc-for>
+</ul>
+<a class="btn" href="{{C.wholesale.href}}" style="align-self: flex-start; background: #D04242; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 17px 28px; border-radius: 999px">{{C.wholesale.cta}}</a>
+</div>
+<div class="zoom rv" style="flex: 1 1 480px; min-width: 0; border-radius: 22px; overflow: hidden; background: #141414"><img src="{{C.wholesale.img}}" alt="{{C.wholesale.img_alt}}" style="width: 100%; height: auto; display: block"></div>
+</div>
+</section>
+</sc-if>
+
+<!-- Merch -->
+<sc-if value="{{has.merch}}" hint-placeholder-val="{{ true }}">
+<section style="padding: 0 24px clamp(56px, 7vw, 104px)">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<h2 class="display rv" style="margin: 0; font-size: clamp(40px, 4.6vw, 68px)">{{C.merch.title}}</h2>
+<span class="mono" style="font-size: 13px; color: #6B655C">{{C.merch.note}}</span>
+</div>
+<div class="cards keep2" style="--d: {{merchCols}}; --t: 2; gap: 20px">
+<sc-for list="{{C.merch.items}}" as="m" hint-placeholder-count="2">
+<a class="lift rv" href="#shop" style="text-decoration: none; color: #141414; background: #FFFFFF; border: 1px solid #E2D9CB; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<span class="zoom" style="display: block; aspect-ratio: 1 / 1; background: #EFE8DC"><img src="{{m.img}}" alt="{{m.name}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></span>
+<span style="padding: 16px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; align-items: baseline"><span style="font-weight: 600; min-width: 0">{{m.name}}</span><span style="white-space: nowrap; color: #3D3A35">{{m.price}}</span></span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+</sc-if>
+
+<!-- FAQ -->
+<sc-if value="{{has.faq}}" hint-placeholder-val="{{ true }}">
+<section id="faq" style="padding: clamp(56px, 7vw, 96px) 24px; background: #FFFFFF; border-top: 1px solid #E2D9CB">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 80px">
+<h2 class="display rv" style="flex: 1 1 300px; margin: 0; font-size: clamp(44px, 5vw, 76px)">{{C.faq.title}}</h2>
+<div style="flex: 2 1 560px; min-width: 0; border-top: 1px solid #E2D9CB">
+<sc-for list="{{faqs}}" as="fq" hint-placeholder-count="5">
+<div style="border-bottom: 1px solid #E2D9CB">
+<button type="button" onClick="{{fq.toggle}}" aria-expanded="{{fq.open}}" style="width: 100%; background: none; border: 0; text-align: left; padding: 22px 0; min-height: 44px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 600; font-size: 18px; color: #141414">{{fq.q}}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D04242" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="{{fq.iconStyle}}"><path d="M12 5v14M5 12h14"></path></svg></button>
+<sc-if value="{{fq.open}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 40px 22px 0; color: #3D3A35">{{fq.a}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+</sc-if>
+
+<!-- Footer -->
+<footer style="background: #141414; color: #CFC7BA">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(56px, 7vw, 88px) 24px 32px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="4"><a class="display" href="{{n.href}}" style="color: #F6F1E9; text-decoration: none; font-size: clamp(40px, 5vw, 64px); min-height: 44px">{{n.text}}</a></sc-for>
+</div>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+<img src="assets/logo.png" alt="Harbor City Coffee & Records logo" style="height: 40px; width: auto; max-width: 52vw; object-fit: contain; flex: 0 1 auto">
+<span>{{C.footer.tagline}}</span>
+<sc-if value="{{has.email}}" hint-placeholder-val="{{ true }}"><a href="mailto:{{C.business.email}}" style="color: #F6F1E9; min-height: 44px; display: inline-flex; align-items: center">{{C.business.email}}</a></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{C.footer.socials}}" as="so" hint-placeholder-count="1"><a class="mono" href="{{so.href}}" style="color: #F6F1E9; border: 1px solid #4A453E; border-radius: 999px; padding: 12px 16px; text-decoration: none; font-size: 12px">{{so.name}}</a></sc-for>
+</div>
+</div>
+</div>
+<div class="mono" style="max-width: 1320px; margin: 0 auto; padding: 18px 24px 30px; border-top: 1px solid #2E2A25; font-size: 11px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px">
+<span>© {{year}} {{C.business.legal_name}}</span><span>{{C.footer.small}}</span>
+</div>
+</footer>
+
+</div>
+</template>
+<div id="dc-root"></div>
+<script>
+var C = {"seo_title": "Harbor City Coffee & Records | Small-Batch Coffee from Medford, Oregon", "business": {"name": "Harbor City Coffee & Records", "short": "Harbor City", "legal_name": "Harbor City Roasting", "email": "shop@harborroasting.com", "phone": "", "phone_href": "", "address_one_line": "", "areas_lines": []}, "brand": {"accent": "#FA5050", "logo_img": "assets/logo.png", "logo_img_dark": "assets/logo.png", "wordmark": "", "descriptor": ""}, "announcement": ["Free shipping on orders $50 or more", "Wholesale for cafés & restaurants"], "hero": {"eyebrow": "Harbor City Coffee & Records · Medford, Oregon", "headline": "Coffee worth putting on repeat.", "sub": "Organic blends and single origins, micro-roasted and shipped whole bean or ground. Free shipping on orders over $50.", "cta": "Shop coffee", "cta_secondary": "Wholesale", "img": "assets/record-store.jpg", "img_alt": "Harbor City coffee bag in the record shop", "img_pos": "62% center", "sticker": "Free shipping on orders $50+", "perks": ["Organic & Fair Trade options", "Whole bean or ground", "Kilo bags on select blends"]}, "shop": {"eyebrow": "The lineup", "title": "Our coffees", "intro": "Six coffees, each with its own record-sleeve bag.", "products": [{"name": "Easy Street", "group": "Blends", "roast": "Light roast", "origin": "Kenya + Sumatra", "notes": "Pear, dried apple, raisin, honey. Smooth body.", "price": "$22.99", "img": "assets/bag-easy-street.jpg", "bg": "#F6DCD3"}, {"name": "Black Lodge", "group": "Blends", "roast": "Medium–dark roast", "origin": "Kenya + Sumatra", "notes": "Dark chocolate, balanced. Full bodied.", "price": "$22.99", "img": "assets/bag-black-lodge.jpg", "bg": "#D9DEE5"}, {"name": "Jackpot", "group": "Blends", "roast": "Medium roast", "origin": "Colombia · Ethiopia · Brazil", "notes": "Stone fruit, caramel, chocolate. Built for espresso and brewed coffee.", "price": "From $21.99", "img": "assets/bag-jackpot.jpg", "bg": "#EFE2CC", "badge": "Espresso blend"}, {"name": "Moonless Night", "group": "Blends", "roast": "Dark roast", "origin": "African blend", "notes": "Blueberry, ripe strawberry, chocolate syrup, sweet finish.", "price": "From $21.99", "img": "assets/bag-moonless-night.jpg", "bg": "#E2DDEC", "badge": "Organic"}, {"name": "Space Station", "group": "Single origin", "roast": "Single origin", "origin": "Colombia · El Bombo co-op", "notes": "Bright: sweet lemonade, cherry cobbler, rhubarb.", "price": "$21.99", "img": "assets/bag-space-station.jpg", "bg": "#F3D9D6", "badge": "Organic · Fair Trade"}, {"name": "Mexican Morning", "group": "Single origin", "roast": "Single origin", "origin": "Puebla, Mexico", "notes": "Chocolate, toffee, almond, caramel apple. Heavy bodied.", "price": "$21.99", "img": "assets/bag-mexican-morning.jpg", "bg": "#F5D7E1", "badge": "Organic · Fair Trade"}]}, "feature": {"eyebrow": "Dark roast · African blend", "title": "Moonless Night", "quote": "Our customers have reviewed it as “off the charts” as an espresso.", "body": "We roast this blend to create a rich chocolatey sweetness that is perfect for those looking for a strong, full-bodied coffee. It tastes delicious with cream and sugar or just black.", "notes": "Blueberry · Ripe strawberry · Chocolate syrup · Sweet finish", "cta": "Shop Moonless Night", "img": "assets/bag-moonless-night.jpg", "bg": "#E2DDEC"}, "story": {"eyebrow": "Coffee & Records", "title": "Coffee & records. Medford, Oregon.", "paragraphs": ["Harbor City brings coffee and records together under one roof, with every bag designed like an album sleeve. [confirm: the shop's story, address and hours]"], "img": "assets/record-store.jpg", "img_alt": "Inside the Harbor City record shop"}, "wholesale": {"eyebrow": "Wholesale", "title": "Pour Harbor City at your café.", "body": "Jackpot is our mainstay blend, built to be enjoyed as espresso and brewed coffee, and already used in coffee shops as our espresso.", "points": ["Jackpot espresso blend from Colombia, Ethiopia and Brazil", "1 kilo bags on Jackpot and Moonless Night", "Organic and Fair Trade options"], "cta": "Apply for wholesale", "href": "mailto:shop@harborroasting.com?subject=Wholesale%20application", "img": "assets/banner-bags.jpg", "img_alt": "Harbor City coffee bags"}, "merch": {"title": "Merch", "note": "Wear the record shop", "items": [{"name": "Roasting Machine Hoodie", "price": "$54.95", "img": "assets/merch-hoodie.jpg"}, {"name": "Record Tee", "price": "$29.95", "img": "assets/merch-tee.jpg"}]}, "faq": {"title": "Good to know", "items": [{"q": "Do you offer free shipping?", "a": "Yes, on orders of $50 or more."}, {"q": "Whole bean or ground?", "a": "Every 12 oz bag comes in whole bean or ground."}, {"q": "Do you have bigger bags?", "a": "Jackpot and Moonless Night come in 1 kilo bags, and decaf Moonless Night comes in a 5 lb bag."}, {"q": "Which coffees are organic?", "a": "Jackpot, Moonless Night, Space Station and Mexican Morning are organic. Space Station and Mexican Morning are also Fair Trade."}, {"q": "Do you have decaf?", "a": "Yes, decaf Jackpot and decaf Moonless Night."}, {"q": "Do you sell wholesale?", "a": "Yes. Email shop@harborroasting.com to apply for a wholesale account."}]}, "footer": {"tagline": "Harbor City Coffee & Records · Medford, Oregon", "socials": [{"name": "Instagram", "href": "https://www.instagram.com/harborroasting"}], "small": "Free shipping on orders $50+"}};
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'All', added: {}, faq: 0 };
+  }
+  renderVals() {
+    var self = this, st = this.state;
+    var arr = function (x) { return Array.isArray(x) ? x : []; };
+    var all = arr((C.shop || {}).products);
+    var groups = ['All'];
+    all.forEach(function (p) { if (p.group && groups.indexOf(p.group) < 0) groups.push(p.group); });
+    var chip = function (on) {
+      return 'min-height: 44px; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; ' +
+        (on ? 'background: #141414; color: #F6F1E9; border: 1px solid #141414' : 'background: transparent; color: #141414; border: 1px solid #CFC7BA');
+    };
+    var count = Object.keys(st.added).filter(function (k) { return st.added[k]; }).length;
+    var nav = [{ text: 'Shop', href: '#shop' }];
+    if (C.wholesale) nav.push({ text: 'Wholesale', href: '#wholesale' });
+    if (C.story) nav.push({ text: 'Story', href: '#story' });
+    if (arr((C.faq || {}).items).length) nav.push({ text: 'FAQ', href: '#faq' });
+    return {
+      C: C,
+      year: new Date().getFullYear(),
+      nav: nav,
+      cartCount: count,
+      hasCart: count > 0,
+      heroPos: (C.hero && C.hero.img_pos) || 'center',
+      featureBg: (C.feature && C.feature.bg) || '#FAECEC',
+      merchCols: Math.min(arr((C.merch || {}).items).length, 4) || 1,
+      has: {
+        wholesale: !!C.wholesale, sticker: !!(C.hero && C.hero.sticker), feature: !!C.feature,
+        featureQuote: !!(C.feature && C.feature.quote), story: !!C.story, merch: arr((C.merch || {}).items).length > 0,
+        faq: arr((C.faq || {}).items).length > 0, email: !!(C.business && C.business.email)
+      },
+      filters: groups.map(function (g) { var on = st.filter === g; return { label: g, pressed: on ? 'true' : 'false', style: chip(on), pick: function () { self.setState({ filter: g }); } }; }),
+      products: all.filter(function (p) { return st.filter === 'All' || p.group === st.filter; }).map(function (p) {
+        var on = !!st.added[p.name];
+        return {
+          name: p.name, price: p.price, roast: p.roast, origin: p.origin, notes: p.notes, img: p.img, bg: p.bg || '#EFE8DC',
+          badge: p.badge, hasBadge: !!p.badge,
+          btnText: on ? 'Added to cart ✓' : 'Add to cart',
+          btnStyle: 'min-height: 48px; border-radius: 999px; font-weight: 600; font-size: 15px; transition: background .2s ease, color .2s ease; ' +
+            (on ? 'background: #141414; color: #F6F1E9; border: 1px solid #141414' : 'background: transparent; color: #141414; border: 1.5px solid #141414'),
+          add: function () { var a = Object.assign({}, self.state.added); a[p.name] = !a[p.name]; self.setState({ added: a }); }
+        };
+      }),
+      faqs: arr((C.faq || {}).items).map(function (f, i) {
+        var open = st.faq === i;
+        return { q: f.q, a: f.a, open: open, iconStyle: 'flex: 0 0 auto; transition: transform .2s; transform: rotate(' + (open ? 45 : 0) + 'deg)',
+          toggle: function () { self.setState({ faq: open ? -1 : i }); } };
+      })
+    };
+  }
+}
+dcMount(Component);
+</script>
+</body>
+</html>
