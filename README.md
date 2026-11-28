@@ -1,0 +1,34 @@
+# Lead Pitch Studio
+
+Turn a prospect's website into a pitch in one session: a premium redesign built from their own content, a 55-second before/after video with music, and outreach drafts ready to paste.
+
+## Use it
+In a Claude Code session with this repo attached:
+
+```
+/lead-pitch https://prospect-site.com
+```
+
+Resume or redo a step: `/lead-pitch <slug> --from qa`. See every lead: `python3 -I tools/lead.py status`.
+
+## The SOP
+| # | Step | Tool | Output |
+|---|---|---|---|
+| 1 | Intake | `tools/lead.py new` | `leads/<slug>/lead.json`, network access requested |
+| 2 | Harvest | `tools/harvest.js`, `tools/sheet.py`, `tools/prep_assets.py` | page text, images, contact sheet, `facts.md`, web-ready assets |
+| 3 | Playbook | `playbooks/<industry>.md` | industry funnel, references, quote options (researched once per industry) |
+| 4 | Audit | — | `audit.md`: weak / strong / three "what changed" points |
+| 5 | Brand polish | — | accent color, refreshed logo mark, brand before/after board |
+| 6 | Build | `tools/build_site.py` + `template/site.dc.html` | `site/index.html` (hostable) + canvas mockup |
+| 7 | QA | `tools/qa.js`, `tools/sheet_qa.py` | mobile-first checks at 1440/820/390/360; must pass |
+| 8 | Video | `tools/capture.js`, `tools/make_video.py` | `build/<slug>-before-after.mp4` |
+| 9 | Deliver | — | canvas link, video, site folder, email + text drafts, confirm checklist |
+
+## Requirements
+Node 22 + Playwright (Chromium), Python 3 with Pillow, ffmpeg, Inter fonts. All are present in the Claude Code cloud container.
+
+## Hosting a finished site
+`leads/<slug>/site/` is a static site (`index.html`, `dc-runtime.js`, `assets/`). Drop it on Vercel, Netlify or any static host.
+
+## Music
+`music/Inspired.mp3` is "Inspired" by Kevin MacLeod (incompetech.com), CC BY 4.0. See `music/CREDITS.md`.

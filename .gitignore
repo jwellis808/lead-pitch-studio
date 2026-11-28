@@ -1,0 +1,9 @@
+# heavy / regenerable per-lead output
+leads/*/raw/img/
+leads/*/raw/sheet-*.png
+leads/*/shots/
+leads/*/build/
+*.mp4
+node_modules/
+__pycache__/
+.DS_Store

@@ -1,0 +1,32 @@
+# lead-pitch-studio
+
+The SOP for turning a prospect's website into a pitch: a premium redesign mockup, a before/after video and outreach drafts. **Run it with the `/lead-pitch` skill** (`.claude/skills/lead-pitch/SKILL.md`). Every new lead goes through that skill's 9 steps.
+
+## House rules (non-negotiable)
+- **Real content only.** Use the business's own facts, photos, team, clients, credentials and testimonials, as harvested. Never invent stats, years, review counts, star ratings, awards, prices or guarantees.
+- **Testimonials word for word.** Trimming with "…" is fine; rewording is not. Keep the reviewer's name and company exactly as written.
+- **Unverified = `[confirm …]`.** Anything inferred (industries served, contract terms, insurance) is marked so it lands on the confirm-with-client checklist.
+- **Omit, don't pad.** A section with no real content is removed (`null` in content.json), never filled with placeholder copy.
+- **No copying other companies.** Reference sites inform structure and funnel only, never their branding, copy or imagery.
+- **Mobile first.** QA (`tools/qa.js`) must pass with no blocking items before a video is rendered. Check the phone columns of the QA sheet, not just the desktop view.
+- **Music credit.** The bundled track is CC-BY. The closing card carries the credit; keep it there and in any posting.
+
+## Cost discipline
+- Scripts do mechanical work: harvest, image prep, build, QA, capture, video.
+- Review **one contact sheet / one QA sheet** per step, not individual images.
+- Write `content.json`; never hand-write page markup. Template changes must be generic and re-QA'd.
+- Industry research happens once per industry and is saved to `playbooks/`.
+
+## Network (per-lead approval)
+The environment allows only approved hosts. For each lead, request the lead's domain (plus `www.`) and any image or CDN hosts that harvest reports as BLOCKED, all in **one** `update_environment` request. Never switch to unrestricted access.
+
+## Layout
+- `tools/`: scripts, listed in order of use in `README.md`
+- `template/site.dc.html`: master site template, driven by `content.json`
+- `examples/content.example.json`: content schema with a fictional demo
+- `playbooks/<industry>.md`: industry knowledge, references, quote-form options, audit checklist, outreach angles
+- `music/`: licensed tracks and `CREDITS.md`
+- `leads/<slug>/`: one folder per lead. Raw images, shots, build output and videos are git-ignored; facts, content, audit, outreach, the hostable `site/` and the canvas files are committed.
+
+## Git
+Work on `main` unless told otherwise. Commit after each finished lead (`Lead: <business> — pitch ready`) and push with `git push -u origin main`.

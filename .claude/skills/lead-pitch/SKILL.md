@@ -1,0 +1,100 @@
+---
+name: lead-pitch
+description: Run the lead-to-pitch SOP for a prospect's website. Harvest their current site, apply the industry playbook, audit, refresh the brand, build a premium redesign (canvas + hostable site), QA it mobile-first, render a before/after video, and draft outreach. Use when the user gives a lead's URL or says "/lead-pitch", "new lead", "next lead", or asks to resume a lead's step.
+---
+
+# /lead-pitch: lead-to-pitch SOP
+
+Arguments: `<url>` for a new lead, or `<slug> [--from <step>] [--only <step>]` to resume or redo.
+Steps, in order: **intake → harvest → playbook → audit → brand → build → qa → video → deliver**.
+After each step: `python3 -I tools/lead.py done <slug> <step>`. `python3 -I tools/lead.py status` lists every lead.
+Run all commands from the repo root. Lead files live in `leads/<slug>/`.
+
+Keep the AI cost low. Scripts do the mechanical work. Read **contact sheets and QA sheets (one image each)**, not individual images. Read harvested page **text files**, not HTML. Never hand-write page markup; write `content.json` only.
+
+Follow `CLAUDE.md` house rules at every step (real content only, `[confirm]` for anything unverified).
+
+---
+
+## 1. Intake
+1. `python3 -I tools/lead.py new <url>`. Prints the slug and host.
+2. **Network (Option A, per-lead approval).** Test the host with `curl -sS -m 20 -o /dev/null -w "%{http_code}" <url>`. If the proxy refuses it (403 / CONNECT failed), call `get_environment`, then `update_environment` to add **both** `<domain>` and `www.<domain>` in one request (reason: "Allow <business>'s website for the lead pitch"). The user approves a card. Never switch the network to unrestricted.
+3. Skim the homepage text later in step 2 to identify the industry, then `python3 -I tools/lead.py set <slug> industry <slug-of-industry>` and `... set <slug> name "<Business Name>"`. Tell the user the business name and industry in one line.
+
+## 2. Harvest (scripted)
+1. `node tools/harvest.js leads/<slug>`. It crawls up to 10 key pages (about, reviews, services, team, contact …), saves text to `raw/pages/`, downloads every image to `raw/img/`, and writes `raw/harvest.json`.
+2. If it prints **BLOCKED** hosts for images, stylesheets or fonts (often an image CDN), add them all in **one** `update_environment` request, then re-run harvest. Ignore analytics or tracker hosts (googletagmanager, ahrefs, hotjar, jotform, …).
+3. `python3 -I tools/sheet.py leads/<slug>`, then read `raw/sheet-*.png` (numbered `#id`).
+4. Read the page text files. Extract and **write to `leads/<slug>/facts.md`**:
+   - business: name, phone, email (watch for reversed or obfuscated emails), address, service areas, years or founding year, owners, legal name
+   - **every testimonial, word for word**, with name and company
+   - team members with roles, and which image id is each headshot (map by page order with `harvest.json` if needed)
+   - services list, slogans or acronyms, guarantees or promises, awards, certifications, memberships, client names
+   - which image ids are: brand logo, client logos, badges, usable photos, headshots, junk
+5. Write `leads/<slug>/assets.json` (format in `tools/prep_assets.py`) choosing what the redesign will use, then `python3 -I tools/prep_assets.py leads/<slug>`. Always include their original logo as `logo-original.png` (kind `brand-logo`).
+
+## 3. Playbook
+- If `playbooks/<industry>.md` exists, read it. That is the only industry research needed.
+- If not: research once (how the industry sells, the funnel, buyer fears, 1–2 premium reference sites with their URLs, standard quote-form options, audit checklist, outreach angles), and save `playbooks/<industry>.md` in the same format as `playbooks/commercial-cleaning.md`. Use WebSearch in standard mode, and send the searches in parallel.
+
+## 4. Audit (shown in chat, short)
+Using the contact sheet, page text and playbook checklist, list in chat (and save to `leads/<slug>/audit.md`):
+- **Weak (3–6 bullets):** branding, buried or generic CTA, hidden trust signals, mobile issues, page speed, stock imagery
+- **Strong, keep (2–4 bullets):** real photos, reviews, clients, credentials, story
+- **Three "what changed" points** for the video's closing card (≤ 45 characters each)
+
+Optionally run `node tools/capture.js <url> leads/<slug>/shots/before` now and look at `shots/before-mobile.png` to confirm mobile issues. The video step re-captures anyway.
+
+## 5. Brand polish
+1. Pick the brand **accent** from their logo or site (one strong color). The build derives accessible tints automatically.
+2. Decide the logo treatment:
+   - **Refresh**: write `brand.mark_svg` as a simplified SVG version of their mark. Keep its recognisable shape, drop dated effects (swooshes, sparkles, bevels, outlined script). Use `viewBox` and solid fills. The dark parts use `brand.mark_ink` (default `#17181B`), which the build swaps to white on dark backgrounds. Add `brand.wordmark` (short name) and `brand.descriptor` (2-line caps, `\n` between lines).
+   - **Keep**: if their logo is already clean, set `brand.logo_img` to the prepared logo file and leave `mark_svg` empty.
+3. Fill `brand.before_note`, `after_note` and `refresh_note` (one short line each) for the brand board. Tell the user what you changed in one line. They can say "keep the original".
+
+## 6. Build
+1. Write `leads/<slug>/content.json`. The schema and every key are in `examples/content.example.json`. Rules:
+   - Only harvested facts, testimonials **verbatim** (trim with "…" only), real team and clients. Omit (`null`) any section without real content. Never pad.
+   - Mark inferred or unverified claims `[confirm …]`. Never invent stats, ratings, star counts, awards or prices. Set `reviews.stars` to true only if their reviews are star-rated.
+   - Quote form: use the playbook's standard options, adapted to their verticals.
+   - Image values are filenames from `site/assets/`.
+2. `python3 -I tools/build_site.py leads/<slug>`. This writes the standalone site `site/index.html`.
+3. **Canvas** (the editable mockup the user shares):
+   - First time: `Artifact` quickstart (intent `design`), then create from the Design type with title `"<Business> Website"` and `auto_open: "after_first_write"`. Save the URL: `python3 -I tools/lead.py set <slug> canvas_url <url>`.
+   - Upload every file in `site/assets/` except `mark.svg` with `Artifact publish asset:true file_paths:[…]` (≤ 25 per call). Write `leads/<slug>/canvas/blobmap.json` as `{ "<filename>": "/_blob/<id>" }` from the results.
+   - `python3 -I tools/build_site.py leads/<slug> --canvas leads/<slug>/canvas/blobmap.json`. This writes `canvas/project/{canvas.json, Main.dc.html, Brand.dc.html}`.
+   - Publish with `url` = canvas URL, `root` = `leads/<slug>/canvas`, `file_path` = `…/project/canvas.json`, `files` = `{"project/Main.dc.html": "project/Main.dc.html", "project/Brand.dc.html": "project/Brand.dc.html"}`.
+   - On later rebuilds, republish only the changed `.dc.html` files.
+
+## 7. QA (mobile-first, must pass before the video)
+1. `node tools/qa.js leads/<slug>`. It checks 1440 / 820 / 390 / 360 widths for:
+   - horizontal scroll, header collisions, broken images, script errors (blocking)
+   - leftover placeholders other than `[confirm]` (blocking)
+   - small tap targets, small text, clipped text, lone grid items, heavy images (warnings)
+2. Fix every **blocking** item and every warning you can by editing `content.json` (shorter copy, different counts, smaller images). Rebuild and re-run until there is no blocking item.
+3. `python3 -I tools/sheet_qa.py leads/<slug>` and read `build/qa-sheet.png`. Look specifically at the **phone columns** for:
+   - cramped header
+   - giant images
+   - awkward wrapping
+   - empty sections
+   - hero headline and CTA visible on the first screen
+
+   Fix and repeat. If you changed the template to fix something, the change must be generic (it applies to every lead), and you re-run QA.
+4. Republish the canvas files if anything changed.
+
+## 8. Video (scripted, near-zero AI)
+1. Write `leads/<slug>/video.json`: `outro_title`, `outro_points` (the three audit points), and optionally `intro_sub`. Defaults cover the rest (music: `music/Inspired.mp3` with its required credit).
+2. `python3 -I tools/make_video.py leads/<slug>`. It refuses to run if QA has not passed. It captures the before (live site) and after (built site) at desktop and phone size, then renders `build/<slug>-before-after.mp4` (~55 s, about 2–3 min).
+3. Spot-check: extract 4 frames (`ffmpeg -ss <t> -frames:v 1`) into one sheet and read it once. Send the MP4 with SendUserFile.
+
+## 9. Deliver (in chat)
+Give the user, in this order:
+1. Canvas link, and a reminder that it is private until shared.
+2. The video, already sent.
+3. Standalone site location: `leads/<slug>/site/` (hostable as-is).
+4. **Outreach drafts** in chat, ready to copy (also saved to `leads/<slug>/outreach.md`):
+   - **Email**: subject line plus about 120 words. Open with something specific and true about their business (years, a review, a client). Name 2–3 audit findings plainly and without insults. Say you mocked up a redesign. Mention the attached 50-second before/after video and a `[preview link]`. End with a low-friction ask (a 10-minute call). Sign off with `[Your name]`.
+   - **Text/DM**: ≤ 300 characters, same hook, `[preview link]`.
+5. **Confirm-with-client checklist**: every `[confirm]` item from `build/qa.json`.
+
+Then `python3 -I tools/lead.py done <slug> deliver`, commit and push (see `CLAUDE.md`).

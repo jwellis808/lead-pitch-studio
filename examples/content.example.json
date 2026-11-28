@@ -1,0 +1,139 @@
+{
+  "_note": "Schema reference + test fixture. FICTIONAL demo business. Every value in a real lead must come from the harvest (or be marked [confirm]). Omit any section (or set it to null) to hide it. Image values are filenames in <lead>/site/assets/.",
+  "seo_title": "Northwind Facility Care | Commercial Cleaning in Springfield",
+  "business": {
+    "name": "Northwind Facility Care",
+    "short": "Northwind",
+    "legal_name": "Northwind Facility Care LLC",
+    "phone": "(555) 010-2030",
+    "sms": true,
+    "email": "hello@example.com",
+    "address": "100 Example Ave\nSpringfield, ST 00000",
+    "areas": ["Springfield", "Shelbyville", "Capital City", "Ogdenville", "North Haverbrook"]
+  },
+  "brand": {
+    "accent": "#1F6FEB",
+    "wordmark": "Northwind",
+    "descriptor": "FACILITY\nCARE",
+    "mark_svg": "<svg viewBox=\"0 0 34 38\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3 37V9l14-8 14 8v28z\" fill=\"#17181B\"/><path d=\"M10 37V18h14v19z\" fill=\"#1F6FEB\"/></svg>",
+    "mark_ink": "#17181B",
+    "logo_img": "",
+    "original_logo": "logo-original.png",
+    "before_note": "Thin outline type and a clip-art icon read as dated.",
+    "after_note": "A simple geometric mark and a confident wordmark.",
+    "refresh_note": "Same name and color. Cleaner execution."
+  },
+  "utility": {
+    "text": "Family-owned since 1998 · Serving greater Springfield",
+    "links": [{ "text": "Careers", "href": "#careers" }]
+  },
+  "hero": {
+    "badge_tag": "2025",
+    "badge_text": "Best of Springfield · Commercial Cleaning",
+    "headline": "Spotless facilities without the follow-up.",
+    "sub": "Office, medical and industrial cleaning for Springfield businesses that want it done right every night.",
+    "cta": "Get my free quote",
+    "bg": "hero.jpg",
+    "trust": ["Since 1998", "Bonded & insured", "Same crew every visit"]
+  },
+  "quote": {
+    "nav_cta": "Free walkthrough",
+    "title": "Get your free quote",
+    "note": "60 seconds. No obligation. We reply within one business day.",
+    "q1_label": "What type of facility?",
+    "q1_options": ["Office", "Medical / clinic", "Industrial", "Retail", "School", "Other"],
+    "q2_label": "Approximate size",
+    "q2_options": ["Under 5,000 sq ft", "5,000 – 15,000 sq ft", "15,000 – 50,000 sq ft", "50,000+ sq ft", "Not sure"],
+    "q3_label": "How often?",
+    "q3_options": ["Nightly", "2–3× per week", "Weekly", "One-time deep clean"],
+    "zip_placeholder": "00000",
+    "q4_label": "Best time for a walkthrough",
+    "q4_options": ["Weekday morning", "Weekday afternoon", "After hours", "Call me to schedule"],
+    "submit": "Request my walkthrough",
+    "success_title": "You're on the schedule.",
+    "success_steps": ["We call you within one business day to book a walkthrough.", "We walk your facility with you.", "You get a custom plan and proposal."],
+    "footer_img": "",
+    "footer_text": "Bonded & insured · Background-checked crews"
+  },
+  "clients": { "title": "Trusted by Springfield organizations", "logos": [
+    { "name": "Client A", "src": "client-a.png" }, { "name": "Client B", "src": "client-b.png" },
+    { "name": "Client C", "src": "client-c.png" }, { "name": "Client D", "src": "client-d.png" },
+    { "name": "Client E", "src": "client-e.png" }, { "name": "Client F", "src": "client-f.png" }
+  ] },
+  "pillars": {
+    "eyebrow": "How we work", "title": "Three promises on every visit.", "intro": "The standards our crews are measured against.",
+    "items": [
+      { "letter": "01", "title": "Show up", "body": "Same crew, same schedule, every time." },
+      { "letter": "02", "title": "Check twice", "body": "Supervisor inspections against your checklist." },
+      { "letter": "03", "title": "Fix fast", "body": "Anything missed is handled the next business day." }
+    ]
+  },
+  "services": {
+    "eyebrow": "Services", "title": "Everything your building needs", "intro": "Plans are scoped to your facility after a free walkthrough.",
+    "cards": [
+      { "title": "Office cleaning", "body": "Nightly or weekly programs on a written checklist.", "img": "svc-1.jpg", "alt": "Clean office" },
+      { "title": "Floor care", "body": "Strip, wax and burnish for VCT, tile and LVT.", "img": "svc-2.jpg", "alt": "Polished floor" },
+      { "title": "Medical cleaning", "body": "Protocol-driven cleaning for clinics.", "img": "svc-3.jpg", "alt": "Clinic hallway" },
+      { "title": "Day porter", "body": "Lobbies and restrooms kept guest-ready all day.", "img": "svc-4.jpg", "alt": "Lobby" }
+    ],
+    "extras": [
+      { "title": "Carpet cleaning", "body": "Hot-water extraction.", "icon": "carpet" },
+      { "title": "Window washing", "body": "Interior and exterior glass.", "icon": "window" },
+      { "title": "Pressure washing", "body": "Entrances and walkways.", "icon": "spray" },
+      { "title": "Green cleaning", "body": "Low-toxicity products.", "icon": "leaf" }
+    ]
+  },
+  "process": {
+    "eyebrow": "How it works", "title": "From first call to a cleaner building",
+    "steps": [
+      { "title": "Request a quote", "body": "60 seconds online, or call." },
+      { "title": "Free walkthrough", "body": "We see your space in person." },
+      { "title": "Custom proposal", "body": "Clear scope and pricing in writing." },
+      { "title": "Consistent service", "body": "Your crew starts on schedule." }
+    ],
+    "cta": "Start step one"
+  },
+  "industries": {
+    "eyebrow": "Industries", "nav": "Industries", "title": "Built around how your space is used",
+    "items": [
+      { "name": "Offices", "short": "office", "blurb": "A fresh workspace every morning.", "items": ["Desks and kitchens", "Restrooms", "Trash and recycling"], "img": "svc-1.jpg", "alt": "Office" },
+      { "name": "Medical", "short": "medical", "blurb": "Clean, documented, compliant.", "items": ["Exam rooms", "Waiting areas", "High-touch disinfection"], "img": "svc-3.jpg", "alt": "Clinic" }
+    ]
+  },
+  "story": {
+    "eyebrow": "Our story", "title": "Started in a garage in 1998.",
+    "paragraphs": ["Demo paragraph one about the founders.", "Demo paragraph two about the company today."],
+    "img": "story.jpg", "img_alt": "Founder at the office", "caption_name": "Alex Doe", "caption_role": "Founder",
+    "facts": [{ "value": "1998", "label": "Founded" }, { "value": "5", "label": "Cities served" }, { "value": "24 hr", "label": "Response time" }, { "value": "100%", "label": "Locally owned" }]
+  },
+  "team": {
+    "eyebrow": "Meet your team", "title": "Real people you can reach", "intro": "No call centers.",
+    "members": [
+      { "name": "Alex Doe", "role": "Founder", "img": "team-1.jpg" },
+      { "name": "Sam Roe", "role": "Operations Manager", "img": "team-2.jpg" },
+      { "name": "Jo Poe", "role": "Floor Care Lead", "img": "team-3.jpg" }
+    ],
+    "hiring": { "title": "We're hiring.", "body": "Flexible schedules and real training.", "img": "story.jpg", "href": "#careers" }
+  },
+  "credentials": { "title": "Certifications & memberships", "badges": [
+    { "name": "Badge A", "src": "badge-a.png" }, { "name": "Badge B", "src": "badge-b.png", "dark": true }, { "name": "Badge C", "src": "badge-c.png" }
+  ] },
+  "reviews": {
+    "eyebrow": "Client reviews", "title": "What clients say", "intro": "Word for word, from real customers.",
+    "stars": false,
+    "featured": { "quote": "Demo featured review text.", "name": "Pat Q.", "org": "Example Corp" },
+    "items": [
+      { "quote": "Demo review one.", "name": "Lee R.", "org": "Example Dental" },
+      { "quote": "Demo review two.", "name": "Kim S.", "org": "" },
+      { "quote": "Demo review three.", "name": "Ray T.", "org": "Example Gym" }
+    ],
+    "more_url": "#reviews"
+  },
+  "guarantee": { "eyebrow": "Our guarantee", "title": "Anything missed, fixed next business day.", "body": "Demo guarantee body.", "bg": "hero.jpg" },
+  "faq": { "title": "Questions, answered", "items": [
+    { "q": "How much does it cost?", "a": "Pricing follows a free walkthrough." },
+    { "q": "Do I need a long-term contract?", "a": "[confirm] Contract terms." }
+  ] },
+  "final_cta": { "title": "Ready for a worry-free building?", "body": "Tell us about your space.", "img": "story.jpg", "img_alt": "Building exterior" },
+  "footer": { "tagline": "Family-owned commercial cleaning since 1998.", "client_links": [{ "text": "Customer portal", "href": "#" }] }
+}
