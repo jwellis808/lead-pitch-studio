@@ -1,0 +1,25 @@
+{
+  "slug": "hometown-tire-auto-llc",
+  "url": "",
+  "no_site": true,
+  "name": "Hometown Tire & Auto LLC",
+  "city": "Medford, OR",
+  "phone": "(458) 867-9894",
+  "sources": [],
+  "industry": "auto-repair",
+  "created": "2026-11-28",
+  "canvas_url": "https://claude.ai/artifact/FQyg9CBu6uTTHjAhWSE6Jx",
+  "steps": {
+    "intake": true,
+    "harvest": true,
+    "playbook": true,
+    "audit": true,
+    "brand": true,
+    "build": true,
+    "qa": true,
+    "video": true
+  },
+  "preview_path": "hometown-tire",
+  "preview_url": "https://logiclab-preview.netlify.app/hometown-tire/",
+  "video_url": "https://logiclab-preview.netlify.app/hometown-tire/before-after.mp4"
+}

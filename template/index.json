@@ -14,5 +14,10 @@
     "template": "coffee-roaster.dc.html",
     "example": "examples/coffee-roaster.content.json",
     "playbook": "playbooks/coffee-roaster.md"
+  },
+  "auto-repair": {
+    "template": "auto-repair.dc.html",
+    "example": "examples/auto-repair.content.json",
+    "playbook": "playbooks/auto-repair.md"
   }
 }

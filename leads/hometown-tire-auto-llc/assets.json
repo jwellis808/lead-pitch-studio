@@ -1,0 +1,4 @@
+[
+ {"id": "u004", "as": "logo.png", "kind": "brand-logo", "trim": false, "crop": [0.016, 0.121, 0.984, 1.0], "max": 640},
+ {"id": "u001", "as": "facebook-page.jpg", "kind": "photo", "max": 1300}
+]

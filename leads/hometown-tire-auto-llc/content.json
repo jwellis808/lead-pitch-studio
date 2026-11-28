@@ -1,0 +1,155 @@
+{
+ "seo_title": "Hometown Tire & Auto | Tires & Auto Repair in Medford, OR",
+ "business": {
+  "name": "Hometown Tire & Auto",
+  "short": "Hometown Tire & Auto",
+  "legal_name": "Hometown Tire & Auto LLC",
+  "phone": "(458) 867-9894",
+  "email": "",
+  "address": "920 Chevy Dr\nMedford, OR 97504",
+  "maps_url": "https://www.google.com/maps/search/?api=1&query=920+Chevy+Dr+Medford+OR+97504"
+ },
+ "brand": {
+  "accent": "#A8241B",
+  "logo_img": "logo.png",
+  "logo_img_dark": "logo.png",
+  "wordmark": "",
+  "descriptor": ""
+ },
+ "topbar": "Family owned & operated · Established 2026",
+ "hero": {
+  "eyebrow": "Tires & auto repair · Medford, Oregon",
+  "headline": "Quality service. Hometown values.",
+  "sub": "Honest work and fair prices from a family-owned tire and repair shop on Chevy Dr in Medford.",
+  "art": "",
+  "badges": [
+   "Family owned & operated",
+   "Honest work. Fair prices.",
+   "New in Medford"
+  ]
+ },
+ "booking": {
+  "nav_cta": "Book service",
+  "title": "Book a service",
+  "note": "Tell us what you need. We'll call to confirm a time.",
+  "needs": [
+   "Tires",
+   "Repair",
+   "Something's not right",
+   "Not sure"
+  ],
+  "times": [
+   "As soon as possible",
+   "This week",
+   "Next week",
+   "Call me to schedule"
+  ],
+  "submit": "Request appointment",
+  "success_title": "Thanks, we've got it.",
+  "success_steps": [
+   "We'll call you to confirm a time.",
+   "Bring your vehicle to 920 Chevy Dr."
+  ]
+ },
+ "actions": [
+  {
+   "title": "Call the shop",
+   "body": "(458) 867-9894",
+   "href": "tel:+14588679894",
+   "icon": "phone"
+  },
+  {
+   "title": "Get directions",
+   "body": "920 Chevy Dr, Medford",
+   "href": "https://www.google.com/maps/search/?api=1&query=920+Chevy+Dr+Medford+OR+97504",
+   "icon": "map"
+  },
+  {
+   "title": "Message us",
+   "body": "On Facebook",
+   "href": "#visit",
+   "icon": "users"
+  }
+ ],
+ "services": {
+  "eyebrow": "What we do",
+  "title": "Tires and auto repair",
+  "intro": "A tire dealer and repair shop for Medford drivers. Tell us what your vehicle needs and we'll take care of it.",
+  "items": [
+   {
+    "title": "Tires",
+    "body": "New tires and tire service for your car or truck.",
+    "icon": "tire"
+   },
+   {
+    "title": "Auto repair",
+    "body": "Repairs done right, with honest work and fair prices.",
+    "icon": "tools"
+   },
+   {
+    "title": "Not sure what's wrong?",
+    "body": "Describe the problem and we'll help you figure it out.",
+    "icon": "chat"
+   }
+  ],
+  "note": "[confirm: full list of services, e.g. brakes, alignments, oil changes]"
+ },
+ "values": {
+  "eyebrow": "Why Hometown",
+  "title": "Honest work. Fair prices. Hometown values.",
+  "items": [
+   {
+    "title": "Honest work",
+    "body": "Quality service you can count on, done the right way."
+   },
+   {
+    "title": "Fair prices",
+    "body": "Fair pricing, plain and simple."
+   },
+   {
+    "title": "Family owned",
+    "body": "A family-owned and operated shop, established in 2026."
+   }
+  ]
+ },
+ "visit": {
+  "eyebrow": "Visit the shop",
+  "title": "Find us on Chevy Dr",
+  "address_lines": [
+   "920 Chevy Dr",
+   "Medford, OR 97504"
+  ],
+  "hours": "Hours: [confirm]",
+  "img": "logo.png"
+ },
+ "faq": {
+  "title": "Good to know",
+  "items": [
+   {
+    "q": "Where are you located?",
+    "a": "920 Chevy Dr, Medford, OR 97504."
+   },
+   {
+    "q": "How do I book?",
+    "a": "Request an appointment online or call (458) 867-9894 and we'll confirm a time."
+   },
+   {
+    "q": "What are your hours?",
+    "a": "[confirm hours]"
+   },
+   {
+    "q": "Who runs the shop?",
+    "a": "Hometown Tire & Auto is family owned and operated, established in 2026."
+   }
+  ]
+ },
+ "footer": {
+  "tagline": "Quality service. Hometown values. Family owned & operated in Medford, Oregon.",
+  "socials": [
+   {
+    "name": "Facebook",
+    "href": "#visit"
+   }
+  ]
+ }
+}
