@@ -89,7 +89,7 @@ Optionally run `node tools/capture.js <url> leads/<slug>/shots/before` now and l
 3. Spot-check: extract 4 frames (`ffmpeg -ss <t> -frames:v 1`) into one sheet and read it once. Send the MP4 with SendUserFile.
 
 ## 9. Deliver (in chat)
-First publish the preview: `python3 -I tools/publish.py leads/<slug>`. It deploys `site/` to Cloudflare Pages as `https://<slug>-preview.pages.dev` (no search indexing) and saves `preview_url` in lead.json. If it fails for lack of the token, tell the user to add it (see CLAUDE.md, Hosting) and continue without the link.
+First package the preview: `python3 -I tools/publish.py leads/<slug>`. It builds `build/<slug>-preview.zip` (noindex included). Send it with SendUserFile (display `attach`) and give the user these steps: Cloudflare → **Workers & Pages → Create → Pages → Upload assets**, project name `<slug>-preview`, drag in the zip, **Deploy site**. The link is `https://<slug>-preview.pages.dev`. Once they confirm it's live, save it with `python3 -I tools/lead.py set <slug> preview_url <url>`. Automatic deploy (`--deploy`) exists but is unreliable through the session proxy; use it only if the user asks.
 
 Give the user, in this order:
 1. **Preview link** (use it in place of `[preview link]` in the drafts). Then the canvas link, with a reminder that it is private until shared.

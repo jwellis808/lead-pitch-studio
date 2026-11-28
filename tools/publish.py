@@ -1,6 +1,11 @@
 """Step 9a — Publish a lead's site to Cloudflare Pages as a private-ish preview.
 
-usage: python3 -I tools/publish.py <lead_dir> [--project <name>]
+usage: python3 -I tools/publish.py <lead_dir> [--deploy] [--project <name>]
+
+Default: builds build/<slug>-preview.zip (noindex headers + robots.txt included) for the user to
+drag into Cloudflare → Workers & Pages → Create → Pages → Upload assets. No token needed.
+--deploy: also deploys automatically with wrangler (needs the token secret below; currently unreliable
+through the session proxy, so manual upload is the default).
 
 Needs:
   - studio.json at the repo root with {"cloudflare_account_id": "..."} (not secret)
@@ -16,7 +21,7 @@ lead_dir = os.path.abspath(sys.argv[1])
 lead = json.load(open(os.path.join(lead_dir, 'lead.json')))
 cfg = json.load(open(os.path.join(ROOT, 'studio.json')))
 account = cfg.get('cloudflare_account_id')
-if not account:
+if '--deploy' in sys.argv and not account:
     raise SystemExit('Set "cloudflare_account_id" in studio.json first.')
 project = sys.argv[sys.argv.index('--project') + 1] if '--project' in sys.argv else (lead['slug'] + cfg.get('project_suffix', '-preview'))
 project = project.lower()[:58].strip('-')
@@ -28,6 +33,12 @@ if os.path.exists(out):
 shutil.copytree(site, out, ignore=shutil.ignore_patterns('*.dc.html', 'mark.svg'))
 open(os.path.join(out, '_headers'), 'w').write('/*\n  X-Robots-Tag: noindex, nofollow\n')
 open(os.path.join(out, 'robots.txt'), 'w').write('User-agent: *\nDisallow: /\n')
+zip_base = os.path.join(lead_dir, 'build', f"{lead['slug']}-preview")
+shutil.make_archive(zip_base, 'zip', out)
+print('upload zip:', zip_base + '.zip')
+print(f'suggested project name: {project}  ->  https://{project}.pages.dev')
+if '--deploy' not in sys.argv:
+    raise SystemExit(0)
 
 env = dict(os.environ)
 env['CLOUDFLARE_ACCOUNT_ID'] = account

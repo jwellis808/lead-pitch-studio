@@ -23,7 +23,7 @@ The SOP for turning a prospect's website (or a business with **no** website) int
 Run lead sessions in the **lead-pitch-studio** cloud environment (not Default). It allows only approved hosts. For each lead, request the lead's domain (plus `www.`) and any image or CDN hosts that harvest reports as BLOCKED, all in **one** `update_environment` request. Never switch to unrestricted access.
 
 ## Hosting previews (Cloudflare Pages)
-`tools/publish.py` deploys a lead's `site/` to `https://<slug>-preview.pages.dev` with noindex headers. It needs `studio.json` → `cloudflare_account_id` (not secret) and a Cloudflare API token (Account → Cloudflare Pages → Edit) saved by the user as a **Network secret for `api.cloudflare.com`** in the `lead-pitch-studio` environment settings. Never ask for the token in chat and never commit it.
+Default: `tools/publish.py` builds an upload-ready zip (noindex headers included) that the user drags into Cloudflare Pages (Workers & Pages → Create → Pages → Upload assets). No token needed. Optional `--deploy` publishes automatically, but the token has not worked reliably through the session proxy. It needs `studio.json` → `cloudflare_account_id` (not secret) and a Cloudflare API token (Account → Cloudflare Pages → Edit) saved by the user as a **Network secret for `api.cloudflare.com`** in the `lead-pitch-studio` environment settings. Never ask for the token in chat and never commit it.
 
 ## Layout
 - `tools/`: scripts, listed in order of use in `README.md`
