@@ -4,6 +4,7 @@ The SOP for turning a prospect's website (or a business with **no** website) int
 
 ## House rules (non-negotiable)
 - **Real content only.** Use the business's own facts, photos, team, clients, credentials and testimonials, as harvested. Never invent stats, years, review counts, star ratings, awards, prices or guarantees.
+- **Their exact logo, always.** Use the business's own logo file unaltered: no redrawing, simplifying, recoloring or new marks. Brand color is taken *from* the logo. A logo refresh happens only if the user explicitly asks. (The RCF pitch used a refreshed mark; that was a one-off and is not the standard.)
 - **Testimonials word for word.** Trimming with "…" is fine; rewording is not. Keep the reviewer's name and company exactly as written.
 - **Unverified = `[confirm …]`.** Anything inferred (industries served, contract terms, insurance) is marked so it lands on the confirm-with-client checklist.
 - **Omit, don't pad.** A section with no real content is removed (`null` in content.json), never filled with placeholder copy.

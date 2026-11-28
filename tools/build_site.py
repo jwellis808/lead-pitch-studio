@@ -104,7 +104,7 @@ def mark_html(dark, url_fn):
     logo = brand.get('logo_img_dark' if dark else 'logo_img') or brand.get('logo_img')
     if logo:
         chip = 'background: #FFFFFF; padding: 6px 10px; border-radius: 8px; ' if dark and not brand.get('logo_img_dark') else ''
-        return f'<img src="{url_fn(logo)}" alt="{b.get("name", "")} logo" style="{chip}height: {40 if dark else 46}px; width: auto; flex: 0 0 auto">'
+        return f'<img src="{url_fn(logo)}" alt="{b.get("name", "")} logo" style="{chip}height: {40 if dark else 46}px; width: auto; max-width: 52vw; object-fit: contain; flex: 0 1 auto">'
     return ''
 
 # ---------- render ----------
@@ -221,14 +221,19 @@ if blobmap is not None:
     proj = os.path.join(lead, 'canvas', 'project')
     os.makedirs(proj, exist_ok=True)
     open(os.path.join(proj, 'Main.dc.html'), 'w', encoding='utf-8').write(render(url))
-    open(os.path.join(proj, 'Brand.dc.html'), 'w', encoding='utf-8').write(brand_board(url))
+    # Brand board only when the user explicitly asked for a logo refresh (brand.mark_svg set).
+    with_board = bool(brand.get('mark_svg'))
+    if with_board:
+        open(os.path.join(proj, 'Brand.dc.html'), 'w', encoding='utf-8').write(brand_board(url))
     idx = os.path.join(proj, 'canvas.json')
     created = json.load(open(idx)).get('createdOnFiles') if os.path.exists(idx) else None
     import datetime
     canvas = {'v': 3, 'createdOnFiles': created or {'v': 1, 'at': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')},
               'title': f'{b.get("name", "")} Website', 'launch': {'view': 'focused', 'file': 'Main.dc.html'}, 'pages': [],
-              'boards': {'Main.dc.html': {'x': 0, 'y': 0, 'w': 1440, 'h': 8400, 'title': 'Homepage — desktop', 'expand': 'fill', 'is_interactive': True},
-                         'Brand.dc.html': {'x': 1520, 'y': 0, 'w': 1200, 'h': 720, 'title': 'Brand refresh — before / after'}},
-              'order': ['Main.dc.html', 'Brand.dc.html'], 'notes': {}, 'designSystems': []}
+              'boards': {'Main.dc.html': {'x': 0, 'y': 0, 'w': 1440, 'h': 8400, 'title': 'Homepage — desktop', 'expand': 'fill', 'is_interactive': True}},
+              'order': ['Main.dc.html'], 'notes': {}, 'designSystems': []}
+    if with_board:
+        canvas['boards']['Brand.dc.html'] = {'x': 1520, 'y': 0, 'w': 1200, 'h': 720, 'title': 'Brand refresh — before / after'}
+        canvas['order'].append('Brand.dc.html')
     json.dump(canvas, open(idx, 'w'), indent=1)
     print('canvas:', proj)

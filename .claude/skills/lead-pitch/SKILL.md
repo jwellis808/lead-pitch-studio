@@ -1,12 +1,12 @@
 ---
 name: lead-pitch
-description: Run the lead-to-pitch SOP for a prospect, with or without an existing website. Harvest their current site, apply the industry playbook, audit, refresh the brand, build a premium redesign (canvas + hostable site), QA it mobile-first, render a before/after video, and draft outreach. Use when the user gives a lead's URL or a business with no website, says "/lead-pitch", "new lead", "next lead", "no website", or asks to resume a lead's step.
+description: Run the lead-to-pitch SOP for a prospect, with or without an existing website. Harvest their current site, apply the industry playbook, audit, apply their exact logo and brand color, build a premium redesign (canvas + hostable site), QA it mobile-first, render a before/after video, and draft outreach. Use when the user gives a lead's URL or a business with no website, says "/lead-pitch", "new lead", "next lead", "no website", or asks to resume a lead's step.
 ---
 
 # /lead-pitch: lead-to-pitch SOP
 
 Arguments: `<url>` for a new lead; `--no-site "<Business Name>" [city]` (or no URL at all) for a business without a website; or `<slug> [--from <step>] [--only <step>]` to resume or redo.
-**No URL given?** Follow the "No-website leads" section at the end. It changes steps 1, 2, 4, 5, 8 and 9 only.
+**No URL given?** Follow the "No-website leads" section at the end. It changes steps 1, 2, 4, 5, 6, 8 and 9 only.
 Steps, in order: **intake → harvest → playbook → audit → brand → build → qa → video → deliver**.
 After each step: `python3 -I tools/lead.py done <slug> <step>`. `python3 -I tools/lead.py status` lists every lead.
 Run all commands from the repo root. Lead files live in `leads/<slug>/`.
@@ -32,7 +32,7 @@ Follow `CLAUDE.md` house rules at every step (real content only, `[confirm]` for
    - team members with roles, and which image id is each headshot (map by page order with `harvest.json` if needed)
    - services list, slogans or acronyms, guarantees or promises, awards, certifications, memberships, client names
    - which image ids are: brand logo, client logos, badges, usable photos, headshots, junk
-5. Write `leads/<slug>/assets.json` (format in `tools/prep_assets.py`) choosing what the redesign will use, then `python3 -I tools/prep_assets.py leads/<slug>`. Always include their original logo as `logo-original.png` (kind `brand-logo`).
+5. Write `leads/<slug>/assets.json` (format in `tools/prep_assets.py`) choosing what the redesign will use, then `python3 -I tools/prep_assets.py leads/<slug>`. Always include their **exact logo** as `logo.png` (kind `brand-logo`). Pick the best-quality version found (largest, transparent background preferred), and a light or white version too if one exists (`logo-dark.png`).
 
 ## 3. Playbook
 - If `playbooks/<industry>.md` exists, read it. That is the only industry research needed.
@@ -46,12 +46,12 @@ Using the contact sheet, page text and playbook checklist, list in chat (and sav
 
 Optionally run `node tools/capture.js <url> leads/<slug>/shots/before` now and look at `shots/before-mobile.png` to confirm mobile issues. The video step re-captures anyway.
 
-## 5. Brand polish
-1. Pick the brand **accent** from their logo or site (one strong color). The build derives accessible tints automatically.
-2. Decide the logo treatment:
-   - **Refresh**: write `brand.mark_svg` as a simplified SVG version of their mark. Keep its recognisable shape, drop dated effects (swooshes, sparkles, bevels, outlined script). Use `viewBox` and solid fills. The dark parts use `brand.mark_ink` (default `#17181B`), which the build swaps to white on dark backgrounds. Add `brand.wordmark` (short name) and `brand.descriptor` (2-line caps, `\n` between lines).
-   - **Keep**: if their logo is already clean, set `brand.logo_img` to the prepared logo file and leave `mark_svg` empty.
-3. Fill `brand.before_note`, `after_note` and `refresh_note` (one short line each) for the brand board. Tell the user what you changed in one line. They can say "keep the original".
+## 5. Brand (exact logo, no redesign)
+1. **Use their exact logo, unaltered.** Prepare it in step 2 as `logo.png` (kind `brand-logo`; set `"trim": false` if trimming would cut intentional padding) and set `brand.logo_img: "logo.png"`. Never redraw, simplify, recolor or "clean up" a logo, and never replace it with a new mark. If they have a white or light version for dark backgrounds, add it as `brand.logo_img_dark`; otherwise the footer shows the logo on a white chip automatically.
+2. Leave `brand.wordmark` and `brand.descriptor` **empty** when the logo already shows the business name (the usual case). Fill them only if the logo is an icon with no name.
+3. Pick the **accent** color from their logo (its strongest brand color). The build derives accessible tints, so the site matches the logo without touching it.
+4. Do **not** set `brand.mark_svg`. That field (and the brand before/after board) is only for when the user explicitly asks for a logo refresh.
+5. Tell the user in one line which logo file and accent color you're using.
 
 ## 6. Build
 1. Write `leads/<slug>/content.json`. The schema and every key are in `examples/content.example.json`. Rules:
@@ -63,8 +63,8 @@ Optionally run `node tools/capture.js <url> leads/<slug>/shots/before` now and l
 3. **Canvas** (the editable mockup the user shares):
    - First time: `Artifact` quickstart (intent `design`), then create from the Design type with title `"<Business> Website"` and `auto_open: "after_first_write"`. Save the URL: `python3 -I tools/lead.py set <slug> canvas_url <url>`.
    - Upload every file in `site/assets/` except `mark.svg` with `Artifact publish asset:true file_paths:[…]` (≤ 25 per call). Write `leads/<slug>/canvas/blobmap.json` as `{ "<filename>": "/_blob/<id>" }` from the results.
-   - `python3 -I tools/build_site.py leads/<slug> --canvas leads/<slug>/canvas/blobmap.json`. This writes `canvas/project/{canvas.json, Main.dc.html, Brand.dc.html}`.
-   - Publish with `url` = canvas URL, `root` = `leads/<slug>/canvas`, `file_path` = `…/project/canvas.json`, `files` = `{"project/Main.dc.html": "project/Main.dc.html", "project/Brand.dc.html": "project/Brand.dc.html"}`.
+   - `python3 -I tools/build_site.py leads/<slug> --canvas leads/<slug>/canvas/blobmap.json`. This writes `canvas/project/{canvas.json, Main.dc.html}`.
+   - Publish with `url` = canvas URL, `root` = `leads/<slug>/canvas`, `file_path` = `…/project/canvas.json`, `files` = `{"project/Main.dc.html": "project/Main.dc.html"}`.
    - On later rebuilds, republish only the changed `.dc.html` files.
 
 ## 7. QA (mobile-first, must pass before the video)
@@ -119,7 +119,7 @@ Then run `python3 -I tools/lead.py new --no-site --name "<Name>" --city "<City, 
 
 **4. Audit becomes the opportunity audit.** No site to criticise, so list factually what customers can't do today: request a quote, see services, see photos or reviews in one place, find them on search. Use only things you verified. Save the three video points as `before_points` (2–4 short factual lines). If you have a screenshot of their main listing (harvest `shots/` or an upload), set `before_image`.
 
-**5. Brand.** If there is no usable logo, create a **new** identity: a simple geometric `mark_svg`, wordmark and descriptor, with an accent that suits the industry (from the playbook). Brand board: leave `original_logo` empty (the board says it wasn't captured), set `before_note` to "No logo in use" or describe what they use, and `refresh_note` to "New identity".
+**5. Brand.** If they have a logo anywhere (listing photo, Facebook profile image, truck or sign photo you upload), use that **exact** logo file, unaltered, the same as a normal lead. If there is no logo at all, set `logo_img` empty and `wordmark` to the business name in plain type, and ask the user whether they want a logo designed. Don't create one unasked.
 
 **6. Build.** Photos are optional everywhere: service cards without `img` show an icon (`icon` name from `build_site.py` ICONS); industries, story and final CTA drop their image; the hero becomes a solid dark band. Never use stock photos without asking the user; if they agree, mark them `[confirm stock photo]`. More facts will be `[confirm …]` than usual (address, hours, service areas). That's expected.
 

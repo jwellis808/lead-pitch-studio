@@ -12,16 +12,12 @@
     "areas": ["Springfield", "Shelbyville", "Capital City", "Ogdenville", "North Haverbrook"]
   },
   "brand": {
+    "_rule": "Use the business's EXACT logo file (logo_img), unaltered. wordmark/descriptor stay empty when the logo already shows the name. Only if there is no logo at all: logo_img empty + wordmark = business name in plain type. mark_svg (a redrawn mark) is used ONLY when the user explicitly asks for a logo refresh.",
     "accent": "#1F6FEB",
-    "wordmark": "Northwind",
-    "descriptor": "FACILITY\nCARE",
-    "mark_svg": "<svg viewBox=\"0 0 34 38\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3 37V9l14-8 14 8v28z\" fill=\"#17181B\"/><path d=\"M10 37V18h14v19z\" fill=\"#1F6FEB\"/></svg>",
-    "mark_ink": "#17181B",
-    "logo_img": "",
-    "original_logo": "logo-original.png",
-    "before_note": "Thin outline type and a clip-art icon read as dated.",
-    "after_note": "A simple geometric mark and a confident wordmark.",
-    "refresh_note": "Same name and color. Cleaner execution."
+    "logo_img": "logo.png",
+    "logo_img_dark": "",
+    "wordmark": "",
+    "descriptor": ""
   },
   "utility": {
     "text": "Family-owned since 1998 · Serving greater Springfield",

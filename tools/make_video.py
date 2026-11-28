@@ -112,7 +112,17 @@ def mark(d, x, y, scale, top=(255, 255, 255), base=(107, 110, 117)):
 def intro_card(path):
     im, d = canvas()
     cx = W * S // 2
-    if os.path.exists(MARK_PNG):
+    logo = content.get('brand', {}).get('logo_img')
+    logo_path = P('site', 'assets', logo) if logo else ''
+    if logo_path and os.path.exists(logo_path):
+        # Their exact logo, unaltered, on a white card so dark artwork stays visible.
+        m = Image.open(logo_path).convert('RGBA')
+        m.thumbnail((440 * S, 130 * S))
+        pad = 26 * S
+        x0, y0 = cx - m.width // 2 - pad, 370 * S - m.height - 2 * pad
+        d.rounded_rectangle([x0, y0, x0 + m.width + 2 * pad, y0 + m.height + 2 * pad], radius=18 * S, fill=(255, 255, 255))
+        im.alpha_composite(m, (x0 + pad, y0 + pad))
+    elif os.path.exists(MARK_PNG):
         m = Image.open(MARK_PNG).convert('RGBA')
         m.thumbnail((360 * S, 130 * S))
         im.alpha_composite(m, (cx - m.width // 2, 360 * S - m.height))
