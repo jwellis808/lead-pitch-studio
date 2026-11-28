@@ -16,8 +16,9 @@ The SOP for turning a prospect's website (or a business with **no** website) int
 ## Cost discipline
 - Scripts do mechanical work: harvest, image prep, build, QA, capture, video.
 - Review **one contact sheet / one QA sheet** per step, not individual images.
-- Write `content.json`; never hand-write page markup. Template changes must be generic and re-QA'd.
-- Industry research happens once per industry and is saved to `playbooks/`.
+- **One template per industry** (`template/index.json`). A new industry gets fresh research (the best 2–3 sites and funnels) and its own design, built to `template/README.md`. Later leads in that industry reuse it.
+- Per lead, write `content.json`; never hand-write page markup. Template changes must stay generic for that industry and be re-QA'd.
+- **Motion:** every template uses the shared `template/motion.css` classes. Subtle and premium, never distracting; off for reduced-motion users.
 
 ## Network (per-lead approval)
 Run lead sessions in the **lead-pitch-studio** cloud environment (not Default). It allows only approved hosts. For each lead, request the lead's domain (plus `www.`) and any image or CDN hosts that harvest reports as BLOCKED, all in **one** `update_environment` request. Never switch to unrestricted access.
@@ -27,8 +28,8 @@ Netlify site **logiclab-preview** (`https://logiclab-preview.netlify.app`, set i
 
 ## Layout
 - `tools/`: scripts, listed in order of use in `README.md`
-- `template/site.dc.html`: master site template, driven by `content.json`
-- `examples/content.example.json`: content schema with a fictional demo
+- `template/`: one template per industry (`index.json`), the shared `motion.css`, and the template contract (`README.md`)
+- `examples/`: example content per template (fictional demo)
 - `playbooks/<industry>.md`: industry knowledge, references, quote-form options, audit checklist, outreach angles
 - `music/`: licensed tracks and `CREDITS.md`
 - `leads/<slug>/`: one folder per lead. Raw images, shots, build output and videos are git-ignored; facts, content, audit, outreach, the hostable `site/` and the canvas files are committed.

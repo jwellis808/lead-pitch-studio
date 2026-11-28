@@ -1,0 +1,22 @@
+/* Shared motion layer — injected into every template at the MOTION placeholder.
+   Pure CSS: no JavaScript, survives re-renders, off for reduced-motion users,
+   and content simply shows where scroll-driven animation isn't supported. */
+.lift{transition:transform .25s ease,box-shadow .25s ease}
+.lift:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(17,18,20,.12)}
+.btn{transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.zoom{overflow:hidden}.zoom img{transition:transform .6s ease}.zoom:hover img{transform:scale(1.045)}
+@keyframes mv-up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes mv-fade{from{opacity:0}to{opacity:1}}
+@keyframes mv-hdr{to{box-shadow:0 6px 24px rgba(17,18,20,.10)}}
+@media (prefers-reduced-motion:no-preference){
+  .in1,.in2,.in3,.in4{animation:mv-up .8s cubic-bezier(.2,.7,.2,1) both}
+  .in2{animation-delay:.12s}.in3{animation-delay:.24s}.in4{animation-delay:.36s}
+  .infade{animation:mv-fade 1s ease both .2s}
+  @supports (animation-timeline: view()){
+    .rv{animation:mv-up linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
+    .hdr{animation:mv-hdr linear both;animation-timeline:scroll();animation-range:0 160px}
+  }
+}
+/* Capture/QA mode: everything visible and static for full-page screenshots. */
+html.still .rv,html.still .in1,html.still .in2,html.still .in3,html.still .in4,html.still .infade{animation:none!important;opacity:1!important;transform:none!important}

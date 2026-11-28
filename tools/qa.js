@@ -22,6 +22,7 @@ async function audit(browser, width, height, label, mobile) {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
   await page.waitForTimeout(800);
+  await page.evaluate(() => document.documentElement.classList.add('still'));
   const r = await page.evaluate(({ mobile }) => {
     const W = document.documentElement.clientWidth;
     const inScroller = (el) => { for (let p = el.parentElement; p; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (o === 'auto' || o === 'scroll' || o === 'hidden') return true; } return false; };
@@ -120,10 +121,10 @@ async function audit(browser, width, height, label, mobile) {
 
   // Screenshot sheet: desktop (scaled) + phone first screens.
   const ctxD = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  const pD = await ctxD.newPage(); await pD.goto(url, { waitUntil: 'networkidle' }); await pD.waitForTimeout(500);
+  const pD = await ctxD.newPage(); await pD.goto(url, { waitUntil: 'networkidle' }); await pD.waitForTimeout(500); await pD.evaluate(() => document.documentElement.classList.add('still'));
   await pD.screenshot({ path: path.join(build, 'qa-desktop.png'), fullPage: true });
   const ctxM = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
-  const pM = await ctxM.newPage(); await pM.goto(url, { waitUntil: 'networkidle' }); await pM.waitForTimeout(500);
+  const pM = await ctxM.newPage(); await pM.goto(url, { waitUntil: 'networkidle' }); await pM.waitForTimeout(500); await pM.evaluate(() => document.documentElement.classList.add('still'));
   const mh = await pM.evaluate(() => document.documentElement.scrollHeight);
   await pM.screenshot({ path: path.join(build, 'qa-mobile.png'), fullPage: true, clip: { x: 0, y: 0, width: 390, height: Math.min(mh, 14000) } });
   // Mark → PNG for the video intro.

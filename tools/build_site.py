@@ -108,7 +108,17 @@ def mark_html(dark, url_fn):
     return ''
 
 # ---------- render ----------
-tpl = open(os.path.join(ROOT, 'template', 'site.dc.html'), encoding='utf-8').read()
+lead_meta = json.load(open(os.path.join(lead, 'lead.json'))) if os.path.exists(os.path.join(lead, 'lead.json')) else {}
+TEMPLATES = json.load(open(os.path.join(ROOT, 'template', 'index.json')))
+if '--template' in sys.argv:
+    tpl_file = sys.argv[sys.argv.index('--template') + 1]
+else:
+    ind = lead_meta.get('industry', '')
+    if ind not in TEMPLATES:
+        raise SystemExit(f'No template for industry "{ind}". New industry: research it and design its template first (SKILL step 3), then register it in template/index.json.')
+    tpl_file = TEMPLATES[ind]['template']
+tpl = open(os.path.join(ROOT, 'template', tpl_file), encoding='utf-8').read()
+tpl = tpl.replace('/*MOTION*/', open(os.path.join(ROOT, 'template', 'motion.css'), encoding='utf-8').read())
 
 def render(url_fn):
     content = map_images(copy.deepcopy(C), url_fn)
@@ -228,7 +238,7 @@ if blobmap is not None:
     idx = os.path.join(proj, 'canvas.json')
     created = json.load(open(idx)).get('createdOnFiles') if os.path.exists(idx) else None
     import datetime
-    canvas = {'v': 3, 'createdOnFiles': created or {'v': 1, 'at': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')},
+    canvas = {'v': 3, 'createdOnFiles': created or {'v': 1, 'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')},
               'title': f'{b.get("name", "")} Website', 'launch': {'view': 'focused', 'file': 'Main.dc.html'}, 'pages': [],
               'boards': {'Main.dc.html': {'x': 0, 'y': 0, 'w': 1440, 'h': 8400, 'title': 'Homepage — desktop', 'expand': 'fill', 'is_interactive': True}},
               'order': ['Main.dc.html'], 'notes': {}, 'designSystems': []}

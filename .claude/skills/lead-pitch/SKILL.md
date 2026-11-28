@@ -34,9 +34,18 @@ Follow `CLAUDE.md` house rules at every step (real content only, `[confirm]` for
    - which image ids are: brand logo, client logos, badges, usable photos, headshots, junk
 5. Write `leads/<slug>/assets.json` (format in `tools/prep_assets.py`) choosing what the redesign will use, then `python3 -I tools/prep_assets.py leads/<slug>`. Always include their **exact logo** as `logo.png` (kind `brand-logo`). Pick the best-quality version found (largest, transparent background preferred), and a light or white version too if one exists (`logo-dark.png`).
 
-## 3. Playbook
-- If `playbooks/<industry>.md` exists, read it. That is the only industry research needed.
-- If not: research once (how the industry sells, the funnel, buyer fears, 1–2 premium reference sites with their URLs, standard quote-form options, audit checklist, outreach angles), and save `playbooks/<industry>.md` in the same format as `playbooks/commercial-cleaning.md`. Use WebSearch in standard mode, and send the searches in parallel.
+## 3. Industry: playbook + template
+Look up the lead's industry in `template/index.json`.
+
+**Known industry:** read its playbook and use its template. No new research.
+
+**New industry (first lead of its kind): research it and design its own template.**
+1. **Research** (WebSearch, standard mode, searches sent in parallel): how the industry sells, the funnel, buyer fears, and the **2–3 best websites/funnels** in it (premium independents and category leaders).
+2. **Look at the references:** request their hosts in **one** `update_environment` card, then run `node tools/capture.js <ref-url> leads/<slug>/refs/<name>` for each. Combine them into one sheet and read it once. Note structure, funnel, section order, type and motion. Model on structure and feel only; never copy branding, copy or imagery.
+3. **Write** `playbooks/<industry>.md` (same headings as `playbooks/commercial-cleaning.md`, plus a "Design notes" section describing the template).
+4. **Design** `template/<industry>.dc.html`: a new design modeled on the references and following `template/README.md` (content contract, palette hexes, motion classes, mobile-first). Write `examples/<industry>.content.json` with fictional demo content that fills every section.
+5. **Register** it in `template/index.json`, then build the example (`build_site.py <dir> --template <file>`) and pass QA before using it for the lead.
+6. Tell the user in one line which references the design is modeled on.
 
 ## 4. Audit (shown in chat, short)
 Using the contact sheet, page text and playbook checklist, list in chat (and save to `leads/<slug>/audit.md`):
@@ -54,7 +63,7 @@ Optionally run `node tools/capture.js <url> leads/<slug>/shots/before` now and l
 5. Tell the user in one line which logo file and accent color you're using.
 
 ## 6. Build
-1. Write `leads/<slug>/content.json`. The schema and every key are in `examples/content.example.json`. Rules:
+1. Write `leads/<slug>/content.json`, following the industry's example file (from `template/index.json`). Rules:
    - Only harvested facts, testimonials **verbatim** (trim with "…" only), real team and clients. Omit (`null`) any section without real content. Never pad.
    - Mark inferred or unverified claims `[confirm …]`. Never invent stats, ratings, star counts, awards or prices. Set `reviews.stars` to true only if their reviews are star-rated.
    - Quote form: use the playbook's standard options, adapted to their verticals.

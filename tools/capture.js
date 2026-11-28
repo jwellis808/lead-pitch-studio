@@ -16,6 +16,7 @@ async function shoot(browser, url, out, viewport, dpr, kind) {
   await page.waitForTimeout(1200);
   await walkPage(page, viewport.height);
   await page.addStyleTag({ content: '[class*="cookie" i],[id*="cookie" i]{display:none!important} html{scroll-behavior:auto!important}' });
+  await page.evaluate(() => document.documentElement.classList.add('still'));  // freeze our motion layer for stills
   const full = await page.evaluate(() => ({ w: document.documentElement.clientWidth, h: document.documentElement.scrollHeight }));
   const clipH = Math.min(full.h, MAX_CSS_HEIGHT[kind]);
   await page.screenshot({ path: out, fullPage: true, clip: { x: 0, y: 0, width: full.w, height: clipH } });
