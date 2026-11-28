@@ -89,7 +89,7 @@ Optionally run `node tools/capture.js <url> leads/<slug>/shots/before` now and l
 3. Spot-check: extract 4 frames (`ffmpeg -ss <t> -frames:v 1`) into one sheet and read it once. Send the MP4 with SendUserFile.
 
 ## 9. Deliver (in chat)
-First package the preview: `python3 -I tools/publish.py leads/<slug>`. It builds `build/<slug>-preview.zip` (noindex included). Send it with SendUserFile (display `attach`) and give the user exactly these steps (Netlify Drop, about 1 minute): unzip it, open **app.netlify.com/drop**, drag the folder onto the page, then claim the site (free sign-in) so the link doesn't expire after an hour, and optionally rename it to `<slug>-preview.netlify.app` in Site settings. Don't send the user through other hosts' dashboards. Once they confirm it's live, save it with `python3 -I tools/lead.py set <slug> preview_url <url>`. Automatic deploy (`--deploy`) exists but is unreliable through the session proxy; use it only if the user asks.
+First publish the preview: `python3 -I tools/publish.py leads/<slug> [--path <short-name>]` (use a short, client-friendly path, e.g. `rcf`). It copies the site into `previews/<path>/`. Then commit and push. Netlify is connected to this repo and publishes `previews/` on every push, so the link (`<preview_base>/<path>/`, printed by the script and saved in lead.json) is live within about a minute. Open it with Playwright to confirm it loads before giving it to the user. Nothing for the user to do.
 
 Give the user, in this order:
 1. **Preview link** (use it in place of `[preview link]` in the drafts). Then the canvas link, with a reminder that it is private until shared.

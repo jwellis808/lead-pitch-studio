@@ -28,7 +28,7 @@ Resume or redo a step: `/lead-pitch <slug> --from qa`. See every lead: `python3 
 | 6 | Build | `tools/build_site.py` + `template/site.dc.html` | `site/index.html` (hostable) + canvas mockup |
 | 7 | QA | `tools/qa.js`, `tools/sheet_qa.py` | mobile-first checks at 1440/820/390/360; must pass |
 | 8 | Video | `tools/capture.js`, `tools/make_video.py` | `build/<slug>-before-after.mp4` |
-| 9 | Deliver | `tools/publish.py` | preview zip → Netlify Drop link, canvas link, video, email + text drafts, confirm checklist |
+| 9 | Deliver | `tools/publish.py` | preview link (`logiclab-preview.netlify.app/<lead>/`, auto-published on push), canvas link, video, email + text drafts, confirm checklist |
 
 ## Requirements
 Node 22 + Playwright (Chromium), Python 3 with Pillow, ffmpeg, Inter fonts. All are present in the Claude Code cloud container.
