@@ -17,7 +17,8 @@
     "brand": true,
     "build": true,
     "qa": true,
-    "video": true
+    "video": true,
+    "deliver": true
   },
   "preview_path": "hometown-tire",
   "preview_url": "https://logiclab-preview.netlify.app/hometown-tire/",
