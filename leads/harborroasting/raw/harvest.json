@@ -1,0 +1,319 @@
+{
+  "url": "https://harborroasting.com/",
+  "sources": [
+    "https://harborroasting.com/"
+  ],
+  "harvested_at": "2026-11-28T19:43:46.732Z",
+  "pages": [
+    {
+      "url": "https://harborroasting.com/",
+      "file": "00-home.txt",
+      "title": "Harbor City Roasting"
+    },
+    {
+      "url": "https://harborroasting.com/pages/contact",
+      "file": "01-contact.txt",
+      "title": "Contact – Harbor City Roasting"
+    }
+  ],
+  "phones": [],
+  "emails": [],
+  "socials": [
+    "https://harborroasting.com/FACEBOOK.COM/harborcityroasting",
+    "https://www.instagram.com/harborroasting",
+    "http://www.google.com/maps/place/46.7834818,23.5464733",
+    "https://harborroasting.com/pages/FACEBOOK.COM/harborcityroasting"
+  ],
+  "images": [
+    {
+      "id": "000",
+      "file": "000.png",
+      "url": "https://harborroasting.com/cdn/shop/files/Asset_3_2x_4af75efd-f32d-46c4-9eb6-dd181793be1a.png?v=1734645167",
+      "alts": [
+        "Harbor City Roasting"
+      ],
+      "pages": [
+        "00-home.txt",
+        "01-contact.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 380,
+      "display_h": 300,
+      "bytes": 13423
+    },
+    {
+      "id": "001",
+      "file": "001.jpg",
+      "url": "https://harborroasting.com/cdn/shop/files/Qf8I7.jpg?v=1793818749&width=1860",
+      "alts": [],
+      "pages": [
+        "00-home.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 1440,
+      "display_h": 627,
+      "bytes": 370313
+    },
+    {
+      "id": "002",
+      "file": "002.jpg",
+      "url": "https://harborroasting.com/cdn/shop/files/IMG_97032.jpg?crop=center&height=3150&v=1774456042&width=2100",
+      "alts": [
+        "Easy Street"
+      ],
+      "pages": [
+        "00-home.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 426,
+      "display_h": 639,
+      "bytes": 957117
+    },
+    {
+      "id": "003",
+      "file": "003.jpg",
+      "url": "https://harborroasting.com/cdn/shop/files/IMG_9659.jpg?crop=center&height=1920&v=1774309644&width=1280",
+      "alts": [
+        "Black Lodge"
+      ],
+      "pages": [
+        "00-home.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 426,
+      "display_h": 639,
+      "bytes": 378951
+    },
+    {
+      "id": "004",
+      "file": "004.jpg",
+      "url": "https://harborroasting.com/cdn/shop/files/IMG_9658.jpg?crop=center&height=1920&v=1774378410&width=1280",
+      "alts": [
+        "Space Station Organic Coffee Beans"
+      ],
+      "pages": [
+        "00-home.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 426,
+      "display_h": 639,
+      "bytes": 289128
+    },
+    {
+      "id": "005",
+      "file": "005.jpg",
+      "url": "https://harborroasting.com/cdn/shop/files/IMG_9661.jpg?crop=center&height=1920&v=1774377904&width=1280",
+      "alts": [
+        "Jackpot Medium Roast Organic Coffee Beans"
+      ],
+      "pages": [
+        "00-home.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 426,
+      "display_h": 639,
+      "bytes": 290831
+    },
+    {
+      "id": "006",
+      "file": "006.jpg",
+      "url": "https://harborroasting.com/cdn/shop/files/IMG_9663.jpg?crop=center&height=1920&v=1774378287&width=1280",
+      "alts": [
+        "Moonless Night Dark Roast Organic Coffee Beans"
+      ],
+      "pages": [
+        "00-home.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 426,
+      "display_h": 639,
+      "bytes": 441805
+    },
+    {
+      "id": "007",
+      "file": "007.jpg",
+      "url": "https://harborroasting.com/cdn/shop/files/IMG_9662.jpg?crop=center&height=1920&v=1774378371&width=1280",
+      "alts": [
+        "Mexican Morning Organic Coffee Beans"
+      ],
+      "pages": [
+        "00-home.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 426,
+      "display_h": 639,
+      "bytes": 304288
+    },
+    {
+      "id": "008",
+      "file": "008.jpg",
+      "url": "https://harborroasting.com/cdn/shop/files/web_mock_harbor-2_06.jpg?v=1740268274&width=1860",
+      "alts": [
+        "Harbor City Coffee & Records"
+      ],
+      "pages": [
+        "00-home.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 1440,
+      "display_h": 540,
+      "bytes": 167351
+    },
+    {
+      "id": "009",
+      "file": "009.jpg",
+      "url": "https://harborroasting.com/cdn/shop/files/web_mock_harbor-2_07_b70f26b3-eab4-47a4-b382-87cba4a7df1f.jpg?v=1740439759&width=1860",
+      "alts": [
+        "Harbor City Coffee & Records"
+      ],
+      "pages": [
+        "00-home.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 1440,
+      "display_h": 608,
+      "bytes": 182251
+    },
+    {
+      "id": "010",
+      "file": "010.jpg",
+      "url": "https://harborroasting.com/cdn/shop/files/web_mock_harbor-2_10.jpg?v=1740617410&width=1860",
+      "alts": [
+        "Harbor City Coffee & Records"
+      ],
+      "pages": [
+        "00-home.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 1440,
+      "display_h": 601,
+      "bytes": 345815
+    },
+    {
+      "id": "011",
+      "file": "011.jpg",
+      "url": "https://harborroasting.com/cdn/shop/files/web_mock_harbor-2_11.jpg?v=1740617422&width=1860",
+      "alts": [
+        "Harbor City Coffee & Records"
+      ],
+      "pages": [
+        "00-home.txt"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "display_w": 1440,
+      "display_h": 417,
+      "bytes": 79702
+    },
+    {
+      "id": "012",
+      "file": "012.png",
+      "url": "https://harborroasting.com/cdn/shop/files/Asset_3_2x_4af75efd-f32d-46c4-9eb6-dd181793be1a.png?crop=center&height=48&v=1734645167&width=48",
+      "alts": [
+        "shortcut icon"
+      ],
+      "pages": [
+        "00-home.txt",
+        "01-contact.txt"
+      ],
+      "kinds": [
+        "meta"
+      ],
+      "display_w": 0,
+      "display_h": 0,
+      "bytes": 3612
+    },
+    {
+      "id": "013",
+      "file": null,
+      "url": "http://harborroasting.com/cdn/shop/files/Harbor_City_Roasting_Social_Asset.jpg?v=1733440422",
+      "error": "download failed"
+    }
+  ],
+  "blocked_hosts": [
+    {
+      "host": "cdn.shopify.com",
+      "types": [
+        "script"
+      ]
+    },
+    {
+      "host": "sub.boldapps.net",
+      "types": [
+        "xhr"
+      ]
+    },
+    {
+      "host": "shop.app",
+      "types": [
+        "script",
+        "fetch"
+      ]
+    },
+    {
+      "host": "static.klaviyo.com",
+      "types": [
+        "script"
+      ]
+    },
+    {
+      "host": "otlp-http-production.shopifysvc.com",
+      "types": [
+        "fetch"
+      ]
+    },
+    {
+      "host": "error-analytics-sessions-production.shopifysvc.com",
+      "types": [
+        "fetch"
+      ]
+    },
+    {
+      "host": "monorail-edge.shopifysvc.com",
+      "types": [
+        "fetch"
+      ]
+    },
+    {
+      "host": "www.googletagmanager.com",
+      "types": [
+        "script"
+      ]
+    },
+    {
+      "host": "connect.facebook.net",
+      "types": [
+        "script"
+      ]
+    },
+    {
+      "host": "harborroasting.com",
+      "types": [
+        "image-download"
+      ]
+    }
+  ]
+}
