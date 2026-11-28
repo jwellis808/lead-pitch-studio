@@ -1,6 +1,6 @@
 # lead-pitch-studio
 
-The SOP for turning a prospect's website into a pitch: a premium redesign mockup, a before/after video and outreach drafts. **Run it with the `/lead-pitch` skill** (`.claude/skills/lead-pitch/SKILL.md`). Every new lead goes through that skill's 9 steps.
+The SOP for turning a prospect's website (or a business with **no** website) into a pitch: a premium redesign mockup, a before/after video and outreach drafts. **Run it with the `/lead-pitch` skill** (`.claude/skills/lead-pitch/SKILL.md`). Every new lead goes through that skill's 9 steps.
 
 ## House rules (non-negotiable)
 - **Real content only.** Use the business's own facts, photos, team, clients, credentials and testimonials, as harvested. Never invent stats, years, review counts, star ratings, awards, prices or guarantees.
@@ -9,6 +9,7 @@ The SOP for turning a prospect's website into a pitch: a premium redesign mockup
 - **Omit, don't pad.** A section with no real content is removed (`null` in content.json), never filled with placeholder copy.
 - **No copying other companies.** Reference sites inform structure and funnel only, never their branding, copy or imagery.
 - **Mobile first.** QA (`tools/qa.js`) must pass with no blocking items before a video is rendered. Check the phone columns of the QA sheet, not just the desktop view.
+- **No-website leads:** every fact carries its source (a listing URL, "user" or "upload"). Reviews come only from a public listing or the user, word for word. No stock photos unless the user agrees; then mark them `[confirm stock photo]`.
 - **Music credit.** The bundled track is CC-BY. The closing card carries the credit; keep it there and in any posting.
 
 ## Cost discipline

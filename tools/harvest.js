@@ -1,6 +1,7 @@
 // Step 2 — Harvest a lead's current website.
 // usage: node tools/harvest.js <lead_dir>
-// Reads <lead_dir>/lead.json (url). Writes:
+// Reads <lead_dir>/lead.json (url). For no-website leads, harvests each lead.sources URL
+// (Google Business / Facebook / Yelp / BBB / directory pages) as a single page instead. Writes:
 //   raw/pages/<n>-<slug>.txt   visible text of each page
 //   raw/img/NNN.<ext>          every image found (svg also rendered to NNN.svg.png)
 //   raw/harvest.json           pages, images (with page/alt/size), links, phones, emails, socials, blocked hosts
@@ -19,22 +20,28 @@ const MAX_PAGES = 10;
   fs.mkdirSync(path.join(raw, 'pages'), { recursive: true });
   fs.mkdirSync(path.join(raw, 'img'), { recursive: true });
 
+  const noSite = !!lead.no_site || !lead.url;
+  const starts = noSite ? (lead.sources || []) : [lead.url];
+  if (!starts.length) {
+    fs.writeFileSync(path.join(raw, 'harvest.json'), JSON.stringify({ url: '', pages: [], phones: [], emails: [], socials: [], images: [], blocked_hosts: [] }, null, 2));
+    console.log('No website and no source URLs: nothing to crawl. Add uploads to raw/img as u001.jpg … and write facts.md from what the user provides.');
+    return;
+  }
   const browser = await chromium.launch();
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  await routeSameHostViaCurl(ctx, lead.url);
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36' });
+  if (!noSite) await routeSameHostViaCurl(ctx, lead.url);
   const page = await ctx.newPage();
   const blocked = new Map();
   trackBlocked(page, blocked);
 
-  const origin = new URL(lead.url).origin;
-  const baseHost = new URL(lead.url).host.replace(/^www\./, '');
-  const queue = [lead.url];
+  const baseHost = noSite ? '' : new URL(lead.url).host.replace(/^www\./, '');
+  const queue = [...starts];
   const seen = new Set();
   const pages = [];
   const images = new Map();
   const phones = new Set(), emails = new Set(), socials = new Set(), allLinks = new Set();
 
-  while (queue.length && pages.length < MAX_PAGES) {
+  while (queue.length && pages.length < (noSite ? starts.length : MAX_PAGES)) {
     const url = queue.shift().split('#')[0];
     if (seen.has(url)) continue;
     seen.add(url);
@@ -97,7 +104,7 @@ const MAX_PAGES = 10;
       else if (/facebook|instagram|linkedin|twitter|x\.com|youtube|tiktok|yelp|google\.com\/maps|maps\.app|g\.page/i.test(l.href)) socials.add(l.href);
       else {
         let u; try { u = new URL(l.href); } catch (e) { continue; }
-        if (u.host.replace(/^www\./, '') === baseHost && KEYWORDS.test(u.pathname) && !seen.has(u.href.split('#')[0]) && !/\.(pdf|jpg|png|zip)$/i.test(u.pathname)) queue.push(u.href);
+        if (!noSite && u.host.replace(/^www\./, '') === baseHost && KEYWORDS.test(u.pathname) && !seen.has(u.href.split('#')[0]) && !/\.(pdf|jpg|png|zip)$/i.test(u.pathname)) queue.push(u.href);
       }
     }
     console.log(`page ${n}: ${page.url()} (${data.imgs.length} images)`);
@@ -134,7 +141,7 @@ const MAX_PAGES = 10;
   await browser.close();
 
   const out = {
-    url: lead.url, harvested_at: new Date().toISOString(), pages,
+    url: lead.url || '', sources: starts, harvested_at: new Date().toISOString(), pages,
     phones: [...phones], emails: [...emails], socials: [...socials],
     images: imgOut,
     blocked_hosts: [...blocked.entries()].map(([host, types]) => ({ host, types: [...types] })),

@@ -238,9 +238,10 @@ html{scroll-behavior:smooth}
 <p style="margin: 0; max-width: 420px; color: #43464C">{{C.services.intro}}</p>
 </div>
 <div class="cards" style="--d: {{servicesGrid.d}}; --t: {{servicesGrid.t}}; gap: 20px">
-<sc-for list="{{C.services.cards}}" as="sv" hint-placeholder-count="4">
+<sc-for list="{{svcCards}}" as="sv" hint-placeholder-count="4">
 <a class="svc" href="#quote" onClick="{{goQuote}}" style="text-decoration: none; color: #17181B; background: #FFFFFF; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
-<span style="display: block; height: 220px; overflow: hidden; background: #E7E6E3"><img src="{{sv.img}}" alt="{{sv.alt}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></span>
+<sc-if value="{{sv.hasImg}}" hint-placeholder-val="{{ true }}"><span style="display: block; height: 220px; overflow: hidden; background: #E7E6E3"><img src="{{sv.img}}" alt="{{sv.alt}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></span></sc-if>
+<sc-if value="{{sv.noImg}}" hint-placeholder-val="{{ false }}"><span style="display: flex; padding: 28px 24px 0"><span style="width: 56px; height: 56px; border-radius: 14px; background: #FBEAEA; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C4262E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sv.icon}}"></path></svg></span></span></sc-if>
 <span style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
 <span style="font-family: 'Manrope', sans-serif; font-size: 21px; font-weight: 800">{{sv.title}}</span>
 <span style="color: #43464C; font-size: 15px; flex-grow: 1">{{sv.body}}</span>
@@ -309,7 +310,7 @@ html{scroll-behavior:smooth}
 </ul>
 <a href="#quote" onClick="{{goQuote}}" style="align-self: flex-start; background: #17181B; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 14px 22px; border-radius: 8px; margin-top: 6px">Get a {{active.short}} quote</a>
 </div>
-<div style="flex: 1 1 400px; min-height: clamp(240px, 40vw, 380px); position: relative; background: #E7E6E3"><img src="{{active.img}}" alt="{{active.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+<sc-if value="{{active.img}}" hint-placeholder-val="{{ true }}"><div style="flex: 1 1 400px; min-height: clamp(240px, 40vw, 380px); position: relative; background: #E7E6E3"><img src="{{active.img}}" alt="{{active.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div></sc-if>
 </div>
 </div>
 </section>
@@ -610,6 +611,7 @@ class Component extends DCLogic {
       badgesN: badgeItems.length,
       badgesMax: (badgeItems.length * 200) + 'px',
       steps: steps,
+      svcCards: arr(sv.cards).map(function (c) { return { title: c.title, body: c.body, img: c.img, alt: c.alt, icon: c.icon, hasImg: !!c.img, noImg: !c.img }; }),
       tabs: tabsData.map(function (d, i) {
         var on = st.ind === i;
         return { name: d.name, selected: on ? 'true' : 'false', pick: function () { self.setState({ ind: i }); },

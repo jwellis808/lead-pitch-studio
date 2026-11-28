@@ -77,8 +77,9 @@ b['address_one_line'] = ', '.join(x.strip() for x in (b.get('address') or '').sp
 areas = b.get('areas') or []
 half = (len(areas) + 1) // 2
 b['areas_lines'] = [' · '.join(areas[:half]), ' · '.join(areas[half:])] if len(areas) > 4 else [' · '.join(areas)] if areas else []
-for x in (C.get('services', {}) or {}).get('extras', []) or []:
-    x['icon'] = ICONS.get(x.get('icon'), x.get('icon') or ICONS['check'])
+for key in ('extras', 'cards'):
+    for x in (C.get('services', {}) or {}).get(key, []) or []:
+        x['icon'] = ICONS.get(x.get('icon'), x.get('icon') or ICONS['sparkle'])
 
 def map_images(node, prefix_fn):
     if isinstance(node, dict):

@@ -7,6 +7,9 @@ Reads <lead_dir>/video.json (all keys optional except the outro text):
   outro_eyebrow, outro_title, outro_points (3 short strings), outro_footer,
   music (path relative to repo, default music/Inspired.mp3), music_credit
 Captures <lead.json url> (before) and <lead_dir>/site/index.html (after).
+No-website leads (lead.json "no_site": true): the before scroll becomes a "Before" card built from
+  before_title, before_points (2-4 short factual lines) and optional before_image (a listing or
+  social-page screenshot in the lead folder); the phone section shows the new site alone.
 Refuses to run unless build/qa.json has no blocking issues (override: --force).
 Writes <lead_dir>/build/<slug>-before-after.mp4 (1920x1080, 30fps, H.264 + AAC).
 """
@@ -35,11 +38,18 @@ cfg = {
     'music': 'music/Inspired.mp3',
     'music_credit': 'Music: "Inspired" by Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0',
 }
+NO_SITE = bool(lead.get('no_site') or not lead.get('url'))
+if NO_SITE:
+    cfg.update({'intro_eyebrow': 'New website concept', 'after_caption': 'Website concept',
+                'before_title': 'No website today', 'outro_eyebrow': 'What they get',
+                'outro_footer': f"Website concept prepared for {content['business']['name']}"})
 cfg.update(json.load(open(P('video.json'))))
-domain = lead['url'].split('://', 1)[-1].split('/')[0]
+domain = lead['url'].split('://', 1)[-1].split('/')[0] if lead.get('url') else ''
 cfg.setdefault('before_domain', domain)
-cfg.setdefault('after_domain', f'{domain}  ·  redesign preview')
-cfg['before_url'] = lead['url']
+cfg.setdefault('after_domain', f'{domain}  ·  redesign preview' if domain else 'website preview')
+cfg['before_url'] = lead.get('url', '')
+if NO_SITE and not cfg.get('before_points'):
+    raise SystemExit('No-website lead: add "before_points" (2-4 factual lines) to video.json.')
 cfg['after_url'] = 'file://' + P('site', 'index.html')
 build = P('build'); os.makedirs(build, exist_ok=True)
 shots = P('shots'); os.makedirs(shots, exist_ok=True)
@@ -64,7 +74,7 @@ def run(cmd):
 
 # ---------- capture ----------
 if not skip_capture:
-    for side in ('before', 'after'):
+    for side in (('after',) if NO_SITE else ('before', 'after')):
         run(['node', os.path.join(TOOLS, 'capture.js'), cfg[f'{side}_url'], os.path.join(shots, side)])
 
 
@@ -179,13 +189,50 @@ def desktop_overlay(path, side):
 PH = dict(w=370, h=800, y=190, bezel=14, cx=(660, 1260))
 
 
+def before_card(path):
+    """No-website 'before': title, factual points, optional listing screenshot."""
+    im, d = canvas()
+    shot = cfg.get('before_image')
+    has_img = bool(shot) and os.path.exists(P(shot))
+    x0 = 160 * S
+    textw = (760 if has_img else 1300) * S
+    pill(d, x0, 210 * S, 'BEFORE', (58, 61, 68))
+    d.text((x0, 300 * S), cfg['before_title'], font=font('InterDisplay-ExtraBold.otf', 84 * S), fill=(255, 255, 255), anchor='lt')
+    y = 440 * S
+    f = font('Inter-Medium.otf', 36 * S)
+    for pt in cfg['before_points'][:4]:
+        d.rounded_rectangle([x0, y + 14 * S, x0 + 14 * S, y + 28 * S], radius=3 * S, fill=(120, 123, 130))
+        words, line, lines = pt.split(), '', []
+        for wd in words:
+            t = (line + ' ' + wd).strip()
+            if d.textlength(t, font=f) > textw - 40 * S:
+                lines.append(line); line = wd
+            else:
+                line = t
+        lines.append(line)
+        for ln in lines:
+            d.text((x0 + 36 * S, y), ln, font=f, fill=(205, 207, 212))
+            y += 50 * S
+        y += 26 * S
+    if has_img:
+        sh = Image.open(P(shot)).convert('RGBA')
+        bw, bh = 760 * S, 700 * S
+        sh.thumbnail((bw, bh))
+        bx, by = (1000 + 380) * S - sh.width // 2, 540 * S - sh.height // 2
+        d.rounded_rectangle([bx - 12 * S, by - 12 * S, bx + sh.width + 12 * S, by + sh.height + 12 * S], radius=18 * S, fill=(44, 46, 51))
+        im.alpha_composite(sh, (bx, by))
+        d.text((bx + sh.width // 2, by + sh.height + 44 * S), cfg.get('before_image_caption', 'How customers find them today'),
+               font=font('Inter-Medium.otf', 24 * S), fill=(150, 153, 160), anchor='mm')
+    finish(im, path)
+
+
 def mobile_overlay(path):
     im, d = canvas()
     hole = Image.new('L', im.size, 0)
     hd = ImageDraw.Draw(hole)
     w, h, y, b = (PH[k] * S for k in ('w', 'h', 'y', 'bezel'))
-    d.text((W * S // 2, 70 * S), 'On mobile', font=font('InterDisplay-ExtraBold.otf', 52 * S), fill=(255, 255, 255), anchor='mm')
-    for side, cx in zip(('before', 'after'), PH['cx']):
+    d.text((W * S // 2, 70 * S), 'On mobile' if not NO_SITE else 'Built for phones', font=font('InterDisplay-ExtraBold.otf', 52 * S), fill=(255, 255, 255), anchor='mm')
+    for side, cx in zip(SIDES, CXS):
         x = cx * S - w // 2
         d.rounded_rectangle([x - b, y - b, x + w + b, y + h + b], radius=54 * S, fill=(44, 46, 51, 255))
         hd.rounded_rectangle([x, y, x + w, y + h], radius=42 * S, fill=255)
@@ -232,10 +279,14 @@ def desktop_segment(side, out, px_per_s=470):
     return dur
 
 
+SIDES = ('after',) if NO_SITE else ('before', 'after')
+CXS = (960,) if NO_SITE else PH['cx']
+
+
 def mobile_segment(out, dur=11, max_css=4800):
     ov = os.path.join(build, 'ov-mobile.png'); mobile_overlay(ov)
     parts, inputs = [], []
-    for i, side in enumerate(('before', 'after')):
+    for i, side in enumerate(SIDES):
         shot = os.path.join(shots, f'{side}-mobile.png')
         im = Image.open(shot)
         scale = im.width / 390
@@ -245,10 +296,13 @@ def mobile_segment(out, dur=11, max_css=4800):
         vh = int(844 * scale)
         inputs += ['-loop', '1', '-framerate', str(FPS), '-t', str(dur), '-i', trimmed]
         parts.append(f"[{i + 1}:v]crop={im.width}:{vh}:0:'(ih-{vh})*({ease(dur, 1.0, 1.2)})',scale={PH['w']}:{PH['h']}:flags=lanczos[p{i}]")
-    fg = ';'.join(parts) + (f";color=c=0x111214:s={W}x{H}:r={FPS}:d={dur}[bg];"
-                            f"[bg][p0]overlay={PH['cx'][0] - PH['w'] // 2}:{PH['y']}[a];"
-                            f"[a][p1]overlay={PH['cx'][1] - PH['w'] // 2}:{PH['y']}[b];"
-                            f"[b][3:v]overlay=0:0,format=yuv420p[v]")
+    chain, last = '', '[bg]'
+    for i, cx in enumerate(CXS):
+        chain += f"{last}[p{i}]overlay={cx - PH['w'] // 2}:{PH['y']}[o{i}];"
+        last = f'[o{i}]'
+    ov_idx = len(SIDES) + 1
+    fg = ';'.join(parts) + (f";color=c=0x111214:s={W}x{H}:r={FPS}:d={dur}[bg];" + chain +
+                            f"{last}[{ov_idx}:v]overlay=0:0,format=yuv420p[v]")
     script = os.path.join(build, 'fg-mobile.txt'); open(script, 'w').write(fg)
     run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', f'nullsrc=s=16x16:d={dur}'] + inputs +
         ['-loop', '1', '-framerate', str(FPS), '-t', str(dur), '-i', ov,
@@ -261,7 +315,11 @@ intro_png, outro_png = os.path.join(build, 'intro.png'), os.path.join(build, 'ou
 intro_card(intro_png); outro_card(outro_png)
 segs = []
 segs.append((os.path.join(build, 's1-intro.mp4'), 4.0)); still_segment(intro_png, 4.0, segs[-1][0])
-d = desktop_segment('before', os.path.join(build, 's2-before.mp4')); segs.append((os.path.join(build, 's2-before.mp4'), d))
+if NO_SITE:
+    bpng = os.path.join(build, 'before-card.png'); before_card(bpng)
+    segs.append((os.path.join(build, 's2-before.mp4'), 6.5)); still_segment(bpng, 6.5, segs[-1][0])
+else:
+    d = desktop_segment('before', os.path.join(build, 's2-before.mp4')); segs.append((os.path.join(build, 's2-before.mp4'), d))
 d = desktop_segment('after', os.path.join(build, 's3-after.mp4')); segs.append((os.path.join(build, 's3-after.mp4'), d))
 d = mobile_segment(os.path.join(build, 's4-mobile.mp4')); segs.append((os.path.join(build, 's4-mobile.mp4'), d))
 segs.append((os.path.join(build, 's5-outro.mp4'), 6.0)); still_segment(outro_png, 6.0, segs[-1][0])

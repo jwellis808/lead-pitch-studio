@@ -9,6 +9,12 @@ In a Claude Code session with this repo attached:
 /lead-pitch https://prospect-site.com
 ```
 
+No website? Give the name and city instead. Claude asks for any listing links or photos and builds from those:
+
+```
+/lead-pitch --no-site "Business Name" "Boise, ID"
+```
+
 Resume or redo a step: `/lead-pitch <slug> --from qa`. See every lead: `python3 -I tools/lead.py status`.
 
 ## The SOP

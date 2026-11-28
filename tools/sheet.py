@@ -2,7 +2,7 @@
 
 usage: python3 -I tools/sheet.py <lead_dir>
 Writes raw/sheet-1.png, raw/sheet-2.png ... (30 images each, labelled with id and pixel size).
-Skips files under 1.5 KB (favicons, spacers).
+Includes harvested images and user uploads (raw/img/u001.jpg …). Skips files under 1.5 KB.
 """
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -10,13 +10,14 @@ from PIL import Image, ImageDraw, ImageFont
 Image.MAX_IMAGE_PIXELS = None
 lead = sys.argv[1]
 raw = os.path.join(lead, 'raw')
-h = json.load(open(os.path.join(raw, 'harvest.json')))
 F = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Bold.otf', 15)
 items = []
-for im in h['images']:
-    if not im.get('file'):
+imgdir = os.path.join(raw, 'img')
+for f in sorted(os.listdir(imgdir)):
+    if f.endswith('.svg.png'):
         continue
-    p = os.path.join(raw, 'img', im['file'])
+    im = {'id': f.split('.')[0], 'file': f}
+    p = os.path.join(imgdir, f)
     if os.path.getsize(p) < 1500:
         continue
     src = p + '.png' if p.endswith('.svg') and os.path.exists(p + '.png') else p

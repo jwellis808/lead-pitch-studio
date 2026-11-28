@@ -1,11 +1,12 @@
 ---
 name: lead-pitch
-description: Run the lead-to-pitch SOP for a prospect's website. Harvest their current site, apply the industry playbook, audit, refresh the brand, build a premium redesign (canvas + hostable site), QA it mobile-first, render a before/after video, and draft outreach. Use when the user gives a lead's URL or says "/lead-pitch", "new lead", "next lead", or asks to resume a lead's step.
+description: Run the lead-to-pitch SOP for a prospect, with or without an existing website. Harvest their current site, apply the industry playbook, audit, refresh the brand, build a premium redesign (canvas + hostable site), QA it mobile-first, render a before/after video, and draft outreach. Use when the user gives a lead's URL or a business with no website, says "/lead-pitch", "new lead", "next lead", "no website", or asks to resume a lead's step.
 ---
 
 # /lead-pitch: lead-to-pitch SOP
 
-Arguments: `<url>` for a new lead, or `<slug> [--from <step>] [--only <step>]` to resume or redo.
+Arguments: `<url>` for a new lead; `--no-site "<Business Name>" [city]` (or no URL at all) for a business without a website; or `<slug> [--from <step>] [--only <step>]` to resume or redo.
+**No URL given?** Follow the "No-website leads" section at the end. It changes steps 1, 2, 4, 5, 8 and 9 only.
 Steps, in order: **intake → harvest → playbook → audit → brand → build → qa → video → deliver**.
 After each step: `python3 -I tools/lead.py done <slug> <step>`. `python3 -I tools/lead.py status` lists every lead.
 Run all commands from the repo root. Lead files live in `leads/<slug>/`.
@@ -98,3 +99,30 @@ Give the user, in this order:
 5. **Confirm-with-client checklist**: every `[confirm]` item from `build/qa.json`.
 
 Then `python3 -I tools/lead.py done <slug> deliver`, commit and push (see `CLAUDE.md`).
+
+---
+
+## No-website leads
+Same SOP, built from what the business **does** have online plus what the user knows. Changes per step:
+
+**1. Intake.** Ask the user, in one message and only for what they didn't already give:
+- business name and city (required)
+- phone, and any listing or social URLs (Google Business Profile, Facebook, Yelp, BBB, Nextdoor, Instagram, directories)
+- optionally: photos, their logo, and review text or screenshots they can upload
+
+Then run `python3 -I tools/lead.py new --no-site --name "<Name>" --city "<City, ST>" [--phone "<…>"] [--source <url>]…`. Request each source host in **one** `update_environment` card. If no URLs were given, use WebSearch (standard) for `"<Name>" <city>` to find public listings, show the user what you found, and add only ones they confirm are this business.
+
+**2. Harvest.**
+- `node tools/harvest.js leads/<slug>` crawls each source URL as a single page. Many social sites hide content behind a login (Facebook, Instagram, Google Maps). If a page comes back empty, say so and rely on uploads and the user's details. Never guess.
+- Copy user uploads into `leads/<slug>/raw/img/` as `u001.jpg`, `u002.png` … then run `tools/sheet.py`, which includes them.
+- `facts.md` records each fact's **source** (a listing URL, "user", or "upload"). Reviews come only from a public listing or from the user, word for word, with the platform noted.
+
+**4. Audit becomes the opportunity audit.** No site to criticise, so list factually what customers can't do today: request a quote, see services, see photos or reviews in one place, find them on search. Use only things you verified. Save the three video points as `before_points` (2–4 short factual lines). If you have a screenshot of their main listing (harvest `shots/` or an upload), set `before_image`.
+
+**5. Brand.** If there is no usable logo, create a **new** identity: a simple geometric `mark_svg`, wordmark and descriptor, with an accent that suits the industry (from the playbook). Brand board: leave `original_logo` empty (the board says it wasn't captured), set `before_note` to "No logo in use" or describe what they use, and `refresh_note` to "New identity".
+
+**6. Build.** Photos are optional everywhere: service cards without `img` show an icon (`icon` name from `build_site.py` ICONS); industries, story and final CTA drop their image; the hero becomes a solid dark band. Never use stock photos without asking the user; if they agree, mark them `[confirm stock photo]`. More facts will be `[confirm …]` than usual (address, hours, service areas). That's expected.
+
+**8. Video.** `video.json` must include `before_points` (and `before_image` if available). `make_video.py` detects `no_site` automatically: the "Before" becomes a card, and the phone section shows the new site alone ("Built for phones"). It runs about 40 s.
+
+**9. Outreach angle.** "You don't have a website yet, so I built you one." Open with something specific and true (their reviews or rating on a listing, years in business). Say what customers can't do today, in one line. Attach the video and add a `[preview link]`. Low-friction ask. Text version ≤ 300 characters.

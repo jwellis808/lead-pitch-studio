@@ -2,6 +2,7 @@
 
 usage:
   python3 -I tools/lead.py new <url> [--name "Business Name"] [--industry slug]
+  python3 -I tools/lead.py new --no-site --name "Business Name" [--city "Boise, ID"] [--phone "..."] [--source <listing-url>]...
   python3 -I tools/lead.py done <slug> <step>      # mark a step complete
   python3 -I tools/lead.py status [<slug>]          # one lead, or all leads
 Steps: intake harvest playbook audit brand build qa video deliver
@@ -33,7 +34,25 @@ def arg(flag):
 
 
 cmd = sys.argv[1] if len(sys.argv) > 1 else 'status'
-if cmd == 'new':
+if cmd == 'new' and '--no-site' in sys.argv:
+    name = arg('--name')
+    if not name:
+        raise SystemExit('--no-site needs --name "Business Name"')
+    slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')[:40]
+    d = os.path.join(LEADS, slug)
+    for sub in ('raw/img', 'site/assets', 'shots', 'build'):
+        os.makedirs(os.path.join(d, sub), exist_ok=True)
+    sources = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == '--source']
+    if os.path.exists(os.path.join(d, 'lead.json')):
+        print(f'exists: leads/{slug}')
+    else:
+        save({'slug': slug, 'url': '', 'no_site': True, 'name': name, 'city': arg('--city') or '', 'phone': arg('--phone') or '',
+              'sources': sources, 'industry': arg('--industry') or '', 'created': datetime.date.today().isoformat(),
+              'canvas_url': '', 'steps': {'intake': True}})
+        print(f'created: leads/{slug} (no website)')
+    for s in sources:
+        print('source host:', urlparse(s).netloc)
+elif cmd == 'new':
     url = sys.argv[2]
     if '://' not in url:
         url = 'https://' + url
@@ -67,4 +86,5 @@ else:
             continue
         marks = ' '.join(('✓' if lead['steps'].get(st) else '·') + st for st in STEPS)
         nxt = next((st for st in STEPS if not lead['steps'].get(st)), 'complete')
-        print(f"{s:28} {lead.get('name') or '':28} next: {nxt:9} {marks}")
+        tag = ' (no site)' if lead.get('no_site') else ''
+        print(f"{s:28} {(lead.get('name') or '') + tag:38} next: {nxt:9} {marks}")
