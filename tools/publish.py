@@ -2,7 +2,7 @@
 
 usage: python3 -I tools/publish.py <lead_dir> [--path <short-name>]
 
-Copies <lead_dir>/site/ to previews/<path>/ (path defaults to the lead slug), adds a <base> tag
+Copies <lead_dir>/site/ (and the before/after video, if rendered) to previews/<path>/ (path defaults to the lead slug), adds a <base> tag
 and noindex meta, and saves the preview URL to lead.json. Netlify is connected to this repo and
 publishes previews/ on every push to main, so after you commit + push, the link is live at
 <preview_base>/<path>/ within about a minute. (preview_base is in studio.json.)
@@ -29,6 +29,11 @@ open(idx, 'w', encoding='utf-8').write(html)
 url = f"{cfg['preview_base'].rstrip('/')}/{path}/"
 lead['preview_path'] = path
 lead['preview_url'] = url
+video = os.path.join(lead_dir, 'build', f"{lead['slug']}-before-after.mp4")
+if os.path.exists(video):
+    shutil.copy(video, os.path.join(dst, 'before-after.mp4'))
+    lead['video_url'] = url + 'before-after.mp4'
+    print('video:', lead['video_url'])
 json.dump(lead, open(os.path.join(lead_dir, 'lead.json'), 'w'), indent=2)
 print('copied to previews/' + path)
 print('after commit + push, live at:', url)

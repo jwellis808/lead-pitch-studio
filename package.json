@@ -1,0 +1,8 @@
+{
+  "name": "lead-pitch-studio",
+  "private": true,
+  "description": "Lead-to-pitch SOP tooling (harvest, build, QA, capture, video).",
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

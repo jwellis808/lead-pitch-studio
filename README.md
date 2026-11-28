@@ -17,6 +17,17 @@ No website? Give the name and city instead. Claude asks for any listing links or
 
 Resume or redo a step: `/lead-pitch <slug> --from qa`. See every lead: `python3 -I tools/lead.py status`.
 
+## Platforms
+The SOP lives in **`SOP.md`**. Each tool has a thin entry point:
+
+| Tool | Entry point | Setup |
+|---|---|---|
+| Claude Code | `/lead-pitch` skill (`.claude/skills/lead-pitch/SKILL.md`) | the `lead-pitch-studio` cloud environment (all tools preinstalled) |
+| Codex | `AGENTS.md` (+ `.agents/skills/lead-pitch/SKILL.md`) | environment setup script `bash scripts/setup.sh`; agent internet access must allow lead sites |
+| Perplexity Computer | custom skill text in `platforms/perplexity/skill.md` | GitHub connector; the skill runs `bash scripts/setup.sh` |
+
+`bash scripts/doctor.sh` checks any machine. Every preview publishes to `https://logiclab-preview.netlify.app/<path>/` with the video at `…/<path>/before-after.mp4`, so any tool can hand over links.
+
 ## The SOP
 | # | Step | Tool | Output |
 |---|---|---|---|

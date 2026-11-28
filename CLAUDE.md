@@ -1,6 +1,6 @@
 # lead-pitch-studio
 
-The SOP for turning a prospect's website (or a business with **no** website) into a pitch: a premium redesign mockup, a before/after video and outreach drafts. **Run it with the `/lead-pitch` skill** (`.claude/skills/lead-pitch/SKILL.md`). Every new lead goes through that skill's 9 steps.
+The SOP for turning a prospect's website (or a business with **no** website) into a pitch: a premium redesign mockup, a before/after video and outreach drafts. The canonical procedure is **`SOP.md`**, shared with Codex (`AGENTS.md`) and Perplexity Computer (`platforms/perplexity/skill.md`). In Claude Code, run it with the `/lead-pitch` skill (`.claude/skills/lead-pitch/SKILL.md`), which adds the Claude-specific steps. **Change the SOP in `SOP.md`** so every tool stays in sync.
 
 ## House rules (non-negotiable)
 - **Real content only.** Use the business's own facts, photos, team, clients, credentials and testimonials, as harvested. Never invent stats, years, review counts, star ratings, awards, prices or guarantees.

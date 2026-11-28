@@ -4,6 +4,7 @@ leads/*/raw/sheet-*.png
 leads/*/shots/
 leads/*/build/
 *.mp4
+!previews/**/*.mp4
 node_modules/
 __pycache__/
 .DS_Store
