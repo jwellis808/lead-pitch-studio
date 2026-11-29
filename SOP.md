@@ -105,9 +105,9 @@ Look up the industry in `template/index.json`.
 3. Spot-check 4 frames in one sheet. Use the real video length when describing it in the outreach.
 
 ## 9. Deliver
-1. Re-run `python3 -I tools/publish.py leads/<slug> --path <short-name>`; it now adds the video to `previews/<path>/`. Commit and push (see the platform table). Netlify publishes `previews/` from `main` within about a minute:
-   - site: `https://logiclab-preview.netlify.app/<path>/`
-   - video: `https://logiclab-preview.netlify.app/<path>/before-after.mp4`
+1. Re-run `python3 -I tools/publish.py leads/<slug> --path <short-name>`; it now adds the video to `previews/<path>/`. Commit and push (see the platform table). GitHub Pages publishes `previews/` from `main` within about a minute:
+   - site: `https://jwellis808.github.io/lead-pitch-studio/<path>/`
+   - video: `https://jwellis808.github.io/lead-pitch-studio/<path>/before-after.mp4`
 2. Open the preview link in a browser at phone width to confirm it loads before sharing it.
 3. Give the user:
    - the preview link

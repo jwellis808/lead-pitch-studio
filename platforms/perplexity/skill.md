@@ -18,7 +18,7 @@ You run my lead-to-pitch workflow. The full procedure lives in my GitHub reposit
    - QA must report `BLOCKING: none`. Then publish the site, send me the preview link, and **wait for my approval** before making the video (SOP step 7b).
 5. Publish with `python3 -I tools/publish.py leads/<slug> --path <short-name>`, then commit and push to `main` (message `Lead: <business> — pitch ready`). Wait about a minute and open the preview link to confirm it's live.
 6. Reply with:
-   - the preview link, `https://logiclab-preview.netlify.app/<path>/`
+   - the preview link, `https://jwellis808.github.io/lead-pitch-studio/<path>/`
    - the video link, `…/<path>/before-after.mp4`, and attach the MP4 if you can
    - the email and text/DM drafts in my style (SOP step 9.4)
    - the confirm-with-client list

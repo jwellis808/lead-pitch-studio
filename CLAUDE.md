@@ -23,8 +23,8 @@ The SOP for turning a prospect's website (or a business with **no** website) int
 ## Network (per-lead approval)
 Run lead sessions in the **lead-pitch-studio** cloud environment (not Default). It allows only approved hosts. For each lead, request the lead's domain (plus `www.`) and any image or CDN hosts that harvest reports as BLOCKED, all in **one** `update_environment` request. Never switch to unrestricted access.
 
-## Hosting previews (Netlify, connected to this repo)
-Netlify site **logiclab-preview** (`https://logiclab-preview.netlify.app`, set in `studio.json`) is connected to this repo. It publishes the `previews/` folder (see `netlify.toml`) on every push to `main`. `tools/publish.py` copies a lead's `site/` to `previews/<path>/`; commit and push, and it's live at `https://logiclab-preview.netlify.app/<path>/`. Everything is noindex, and the root page lists nothing. This is the only hosting method. Don't send the user to any host dashboard per lead.
+## Hosting previews (GitHub Pages, free)
+GitHub Pages (`https://jwellis808.github.io/lead-pitch-studio`, set in `studio.json`) publishes the `previews/` folder on every push to `main`, via `.github/workflows/pages.yml`. It's free with no credits (soft limit 100 GB bandwidth a month); it needs the repo to stay public. `tools/publish.py` copies a lead's `site/` to `previews/<path>/`; commit and push, and it's live at `https://jwellis808.github.io/lead-pitch-studio/<path>/` in about a minute. Everything is noindex, and the root page lists nothing. This is the only hosting method. Don't send the user to any host dashboard per lead.
 
 ## Layout
 - `tools/`: scripts, listed in order of use in `README.md`

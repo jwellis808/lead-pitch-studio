@@ -15,4 +15,4 @@ A new industry gets researched once and its own design (SKILL step 3). Later lea
   Motion stays subtle: no autoplay carousels, no parallax, no looping animation. Reduced-motion users get none.
 - **Mobile-first:** fluid widths, `clamp()` spacing, tap targets ≥ 44px, `.cards` (`--d` desktop / `--t` tablet columns) and `.strip` (horizontal scroller on small screens) to avoid lone grid items. QA must pass at 1440/820/390/360.
 - **Format rules:** the Design canvas `.dc.html` rules (holes are dotted lookups only, every element closed, all UI in markup, `class Component extends DCLogic`).
-- **Host badge:** fixed bottom bars add `var(--host-badge, 0px)` to their bottom padding. `publish.py` sets it on preview pages so the bar clears Netlify's "Powered by Netlify" badge; real sites keep 0.
+- **Host badge:** fixed bottom bars add `var(--host-badge, 0px)` to their bottom padding. Set it only if a host overlays its own badge at the bottom of the page; GitHub Pages and real sites keep 0.

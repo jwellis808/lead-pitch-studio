@@ -26,7 +26,7 @@ The SOP lives in **`SOP.md`**. Each tool has a thin entry point:
 | Codex | `AGENTS.md` (+ `.agents/skills/lead-pitch/SKILL.md`) | environment setup script `bash scripts/setup.sh`; agent internet access must allow lead sites |
 | Perplexity Computer | custom skill text in `platforms/perplexity/skill.md` | GitHub connector; the skill runs `bash scripts/setup.sh` |
 
-`bash scripts/doctor.sh` checks any machine. Every preview publishes to `https://logiclab-preview.netlify.app/<path>/` with the video at `…/<path>/before-after.mp4`, so any tool can hand over links.
+`bash scripts/doctor.sh` checks any machine. Every preview publishes to `https://jwellis808.github.io/lead-pitch-studio/<path>/` with the video at `…/<path>/before-after.mp4`, so any tool can hand over links.
 
 ## The SOP
 | # | Step | Tool | Output |
@@ -39,7 +39,7 @@ The SOP lives in **`SOP.md`**. Each tool has a thin entry point:
 | 6 | Build | `tools/build_site.py` + the industry's template | `site/index.html` (hostable) + canvas mockup |
 | 7 | QA | `tools/qa.js`, `tools/sheet_qa.py` | mobile-first checks at 1440/820/390/360; must pass |
 | 8 | Video | `tools/capture.js`, `tools/make_video.py` | `build/<slug>-before-after.mp4` |
-| 9 | Deliver | `tools/publish.py` | preview link (`logiclab-preview.netlify.app/<lead>/`, auto-published on push), canvas link, video, email + text drafts, confirm checklist |
+| 9 | Deliver | `tools/publish.py` | preview link (`jwellis808.github.io/lead-pitch-studio/<lead>/`, auto-published on push), canvas link, video, email + text drafts, confirm checklist |
 
 ## Requirements
 Node 22 + Playwright (Chromium), Python 3 with Pillow, ffmpeg, Inter fonts. All are present in the Claude Code cloud container.
