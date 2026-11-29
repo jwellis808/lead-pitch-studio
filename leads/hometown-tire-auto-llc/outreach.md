@@ -7,9 +7,9 @@ Video:   https://logiclab-preview.netlify.app/hometown-tire/before-after.mp4
 ## Facebook message
 Hi! Congrats on opening Hometown Tire & Auto. I live nearby and love the "honest work, fair prices" approach.
 
-I noticed you don't have a website yet, so I made you one, completely free. It lets people book a service from their phone and puts your address, phone and values front and center. Here's a quick look: https://logiclab-preview.netlify.app/hometown-tire/
+I noticed you don't have a website yet, so I made you one, completely free. It lets people book a service from their phone and puts your address, phone and values front and center. Here's a quick look: https://logiclab-preview.netlify.app/hometown-tire/ (the photos are placeholders for now; I'd swap in real shots of your shop)
 
-And a 33-second before-and-after: https://logiclab-preview.netlify.app/hometown-tire/before-after.mp4
+And a 35-second before-and-after: https://logiclab-preview.netlify.app/hometown-tire/before-after.mp4
 
 No cost and no catch. Take a look whenever you have a minute. I'd love to hear what you think.
 
@@ -21,4 +21,5 @@ Hi! Congrats on opening Hometown Tire & Auto. I noticed you don't have a website
 ## Confirm with client
 - Hours
 - Full list of services (brakes, alignments, oil changes, etc.)
+- Photos: the hero, service, tire-wall and shop-exterior images are AI-generated placeholders; replace with real shop photos
 - Facebook page link (for the "Message us" and footer buttons)

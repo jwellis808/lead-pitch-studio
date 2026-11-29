@@ -42,8 +42,8 @@ html.still .mbar{display:none!important}
   .vals-ov{background:linear-gradient(180deg,rgba(10,10,10,.82) 0%,rgba(10,10,10,.94) 60%)}}
 @media (max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}
   .hdr a img{height:50px!important}
-  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(20,20,20,.96);border-top:1px solid #2E2E2E}
-  .auto{padding-bottom:72px}}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom) + var(--host-badge, 0px));background:#141414;border-top:1px solid #2E2E2E}
+  .auto{padding-bottom:calc(72px + var(--host-badge, 0px))}}
 @media (max-width:420px){.cta-long{display:none}.cta-short{display:inline}}
 /*MOTION*/
 </style>

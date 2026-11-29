@@ -3,7 +3,7 @@
 usage: python3 -I tools/publish.py <lead_dir> [--path <short-name>]
 
 Copies <lead_dir>/site/ (and the before/after video, if rendered) to previews/<path>/ (path defaults to the lead slug), adds a <base> tag
-and noindex meta, and saves the preview URL to lead.json. Netlify is connected to this repo and
+noindex meta and the host-badge offset (phone bars clear Netlify's badge), and saves the preview URL to lead.json. Netlify is connected to this repo and
 publishes previews/ on every push to main, so after you commit + push, the link is live at
 <preview_base>/<path>/ within about a minute. (preview_base is in studio.json.)
 """
@@ -23,7 +23,7 @@ shutil.copytree(os.path.join(lead_dir, 'site'), dst, ignore=shutil.ignore_patter
 idx = os.path.join(dst, 'index.html')
 html = open(idx, encoding='utf-8').read()
 if '<base ' not in html:
-    html = html.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<base href="/{path}/">\n<meta name="robots" content="noindex, nofollow">', 1)
+    html = html.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<base href="/{path}/">\n<meta name="robots" content="noindex, nofollow">\n<style>@media (max-width:640px){{:root{{--host-badge:60px}}}}</style>', 1)
 open(idx, 'w', encoding='utf-8').write(html)
 
 url = f"{cfg['preview_base'].rstrip('/')}/{path}/"
