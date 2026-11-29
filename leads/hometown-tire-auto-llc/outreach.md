@@ -19,7 +19,6 @@ No cost and no catch. Take a look whenever you have a minute. I'd love to hear w
 Hi! Congrats on opening Hometown Tire & Auto. I noticed you don't have a website yet, so I made you one for free: https://logiclab-preview.netlify.app/hometown-tire/ No cost, no catch. I'd love to hear what you think! – [Your name]
 
 ## Confirm with client
-- Hours
 - Full list of services (brakes, alignments, oil changes, etc.)
 - Photos: the hero, service, tire-wall and shop-exterior images are AI-generated placeholders; replace with real shop photos
 - Facebook page link (for the "Message us" and footer buttons)

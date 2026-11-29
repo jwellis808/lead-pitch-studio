@@ -142,7 +142,7 @@
    "920 Chevy Dr",
    "Medford, OR 97504"
   ],
-  "hours": "Hours: [confirm]",
+  "hours": "Open Monday–Friday, 8 AM–5 PM · Closed Saturday & Sunday",
   "img": "shop-exterior.jpg",
   "img_kind": "photo"
  },
@@ -159,7 +159,7 @@
    },
    {
     "q": "What are your hours?",
-    "a": "[confirm hours]"
+    "a": "Monday through Friday, 8 AM to 5 PM. Closed Saturday and Sunday."
    },
    {
     "q": "Who runs the shop?",

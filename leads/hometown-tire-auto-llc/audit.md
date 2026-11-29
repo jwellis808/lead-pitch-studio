@@ -3,7 +3,7 @@
 ## Today (factual)
 - No website: only a Facebook page (338 followers)
 - No way to book online; customers must call or message
-- Services, hours and prices aren't listed anywhere
+- Services and prices aren't listed anywhere; hours are only in Facebook's About panel
 - Not found in public directory or map listings yet
 
 ## Strong (keep)
@@ -14,4 +14,4 @@
 ## Video "before" points
 - No website, just a Facebook page
 - No way to book a service online
-- Services and hours not listed anywhere
+- Services and prices not listed anywhere
