@@ -16,8 +16,8 @@ Research: Freshysites "Top 25 auto repair websites of 2026", Webcitz, Colorlib, 
 
 ## Design notes (template/auto-repair.dc.html)
 - Rugged dark "tread" texture (CSS stripes) with the brand red; Oswald condensed caps + Inter.
-- Sections: red top bar → dark sticky header (logo, Book service, phone) → hero (headline + booking widget: need chips + year/make/model → name/phone/time) → overlapping quick-action cards (call / directions / message) → services cards with icons → values band (3 pillars) → visit card (address, hours, directions + call) → FAQ → footer.
-- Works with zero photos (no-website leads); add real shop photos when available.
+- Sections: slim dark top bar → dark sticky header (logo, Book service, phone) → full-bleed photo hero (`hero.bg`, dark gradient; tread texture without a photo) with headline + booking widget → quick-action bar overlapping the hero → numbered service cards with photos (`services.items[].img`, icon panel without one) → values band over a photo (`values.bg`) → optional "how booking works" steps (`process`) → visit split with shop photo (`visit.img`; `img_kind: "logo"` shows a logo instead) → FAQ → red closing CTA → footer. Phones get a sticky Call / Book bar.
+- Works with zero photos (no-website leads); every image key is optional. AI images only with the user's OK, listed as `[confirm AI images …]` in `_confirm`.
 
 ## Standard content
 - Booking needs: Tires · Repair · Something's not right · Not sure (add Brakes / Oil change / Alignment only if the shop offers them).

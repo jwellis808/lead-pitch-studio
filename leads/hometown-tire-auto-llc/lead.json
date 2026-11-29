@@ -17,10 +17,9 @@
     "brand": true,
     "build": true,
     "qa": true,
-    "video": true,
-    "deliver": true
+    "video": false,
+    "deliver": false
   },
   "preview_path": "hometown-tire",
-  "preview_url": "https://logiclab-preview.netlify.app/hometown-tire/",
-  "video_url": "https://logiclab-preview.netlify.app/hometown-tire/before-after.mp4"
+  "preview_url": "https://logiclab-preview.netlify.app/hometown-tire/"
 }

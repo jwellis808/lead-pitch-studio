@@ -26,7 +26,8 @@
    "Family owned & operated",
    "Honest work. Fair prices.",
    "New in Medford"
-  ]
+  ],
+  "bg": "hero.jpg"
  },
  "booking": {
   "nav_cta": "Book service",
@@ -79,17 +80,20 @@
    {
     "title": "Tires",
     "body": "New tires and tire service for your car or truck.",
-    "icon": "tire"
+    "icon": "tire",
+    "img": "service-tires.jpg"
    },
    {
     "title": "Auto repair",
     "body": "Repairs done right, with honest work and fair prices.",
-    "icon": "tools"
+    "icon": "tools",
+    "img": "service-repair.jpg"
    },
    {
     "title": "Not sure what's wrong?",
     "body": "Describe the problem and we'll help you figure it out.",
-    "icon": "chat"
+    "icon": "chat",
+    "img": "service-diagnose.jpg"
    }
   ],
   "note": "[confirm: full list of services, e.g. brakes, alignments, oil changes]"
@@ -110,6 +114,25 @@
     "title": "Family owned",
     "body": "A family-owned and operated shop, established in 2026."
    }
+  ],
+  "bg": "values-bg.jpg"
+ },
+ "process": {
+  "eyebrow": "How booking works",
+  "title": "Easy as one, two, three",
+  "steps": [
+   {
+    "title": "Tell us what you need",
+    "body": "Pick a service and enter your vehicle. It takes about a minute."
+   },
+   {
+    "title": "We call to confirm",
+    "body": "We'll call you to confirm a time that works."
+   },
+   {
+    "title": "Bring it to Chevy Dr",
+    "body": "Drop your vehicle at 920 Chevy Dr in Medford."
+   }
   ]
  },
  "visit": {
@@ -120,7 +143,8 @@
    "Medford, OR 97504"
   ],
   "hours": "Hours: [confirm]",
-  "img": "logo.png"
+  "img": "shop-exterior.jpg",
+  "img_kind": "photo"
  },
  "faq": {
   "title": "Good to know",
@@ -151,5 +175,8 @@
     "href": "#visit"
    }
   ]
- }
+ },
+ "_confirm": [
+  "[confirm AI images: hero, services, tire wall, shop exterior]"
+ ]
 }

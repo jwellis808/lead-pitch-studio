@@ -112,6 +112,24 @@
    }
   ]
  },
+ "process": {
+  "eyebrow": "How booking works",
+  "title": "Easy as one, two, three",
+  "steps": [
+   {
+    "title": "Tell us what you need",
+    "body": "Pick a service and enter your vehicle."
+   },
+   {
+    "title": "We call to confirm",
+    "body": "We'll call you to confirm a time that works."
+   },
+   {
+    "title": "Bring it in",
+    "body": "Drop your vehicle at the shop."
+   }
+  ]
+ },
  "visit": {
   "eyebrow": "Visit the shop",
   "title": "Find us on Chevy Dr",
